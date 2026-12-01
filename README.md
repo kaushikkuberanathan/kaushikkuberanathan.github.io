@@ -17,10 +17,6 @@ index.html                              # primary site markup and navigation
 assets/product-activity.js              # activity feed loader; Building in Public markup is not on the page
 assets/product-activity.css             # unused while Building in Public is removed (kept for reinstatement)
 assets/fonts/                           # self-hosted Inter (latin, OFL)
-assets/confidential-gate.css            # Confidential Projects presentation
-assets/confidential-gate.js             # password unlock and report rendering; the gate is a Contact section, not a nav tab
-assets/confidential-projects.json       # AES-GCM encrypted report content (no plaintext committed)
-scripts/encrypt-confidential.js         # regenerates assets/confidential-projects.json from local plaintext
 scripts/live-smoke.py                   # desktop/mobile browser validation
 scripts/a11y-check.mjs                  # axe-core check for every tab, the skip link, and the mobile tab row
 .github/workflows/live-smoke.yml        # local PR smoke + deployed main smoke
@@ -49,13 +45,13 @@ coaching-photo.jpg         # optional coaching photo (commented out by default)
 
 ## Main sections
 
-The primary nav is five tabs. The name, title, and Get in touch / LinkedIn actions stay visible on every tab. Old hashes still resolve: `#tab-metrics` opens Impact at the headline proof, `#tab-learning` opens Experience at education, and `#tab-confidential` opens the Contact gate.
+The primary nav is five tabs. The name, title, and Get in touch / LinkedIn actions stay visible on every tab. Old hashes still resolve: `#tab-metrics` opens Impact at the headline proof, `#tab-learning` opens Experience at education, and `#tab-confidential` opens Contact.
 
-- **Overview** — point of view (the AI operating principle, essay cards, and the 60%+ workflow), a short About, an explore grid, and operating principles.
+- **Overview** — point of view (the AI operating principle, essay cards, and a personal practice of about 60% less research and documentation prep), a short About, an explore grid, and operating principles. Dotted-line leadership of product managers and analysts sits in About, unattached to an employer and without a headcount.
 - **Impact** (button id `tab-enterprise`) — headline proof (Cox apps 5M+ monthly active users, app-wide +32% YoY eCommerce revenue for 2023–2025, app-wide 4× order volume since the app-native launch, ~96% digital self-service in 2023, a 75% reduction in title turnaround time, $35M), supporting stats, flagship stories structured as problem / decision / outcome / role, the remaining impact stories, and colleague recommendations.
 - **Experience** — role cards, then education and certifications (formerly the Learning tab). Current title: Lead Product Manager, Customer Experience.
 - **Lab** (button id `tab-builder`, still the Product Lab panel) — builder signal and the projects grid. Each card has a Live, Live sign-in, or Paused chip.
-- **Contact** — Email and LinkedIn; Follow the work; Next chapter; Beyond the work; and **Request a deeper brief**, the password-gated confidential reports (see below).
+- **Contact** — Email and LinkedIn; Follow the work; Where I add the most; Beyond the work. The password-gated confidential brief has been retired.
 
 ## Automated product activity (currently removed)
 
@@ -70,31 +66,9 @@ Product Lab previously had a **Building in Public** tab installed at runtime, sh
 
 Most figures on the site are shown as literal, specific numbers. A small number of figures that are proprietary Cox Communications performance data are redacted instead of generalized: the digits are replaced with a masked placeholder (e.g. `██.██%`) plus a lock icon, with a tooltip explaining the figure is withheld (`.confidential-figure` in `index.html`). The real values are removed from the markup entirely, not just visually blurred, so they aren't recoverable via page source or copy/paste.
 
-## Confidential Projects tab
+## Confidential brief (retired)
 
-The **Confidential Projects** tab holds detailed "problem → approach → outcome" write-ups for initiatives whose specifics are proprietary (employer data, unreleased figures, etc.). It's built for a static, no-backend GitHub Pages site, so treat the gate as a **deterrent for casual visitors, not real access control** — see Threat model below.
-
-**How it works**
-
-- `assets/confidential-projects.json` contains only an AES-GCM ciphertext (plus a random salt/IV), never plaintext. Anyone can `view-source` or download this file and see nothing readable.
-- `assets/confidential-gate.js` places the gate in the Contact panel (not in the primary nav) and, on password submit, derives an AES-256 key from the entered password via PBKDF2-SHA256 (200,000 iterations) using WebCrypto's `crypto.subtle`, then attempts to decrypt the ciphertext. A wrong password fails the AES-GCM authentication check and shows "Incorrect password" — nothing about the content is revealed either way. The cipher, iterations, and lockout are unchanged.
-- After 3 failed attempts, the Unlock button locks out with a short, increasing countdown (client-side friction only, not real rate limiting).
-- A successful unlock renders the reports into the DOM for that page load only; nothing is cached in `localStorage`/`sessionStorage`, so reloading the tab re-locks it.
-- Visitors without the password can request access via the "Request access" `mailto:` link in the gate (there's no backend/form handler on this static site, so email is the access-request channel).
-
-**Threat model (be honest with yourself about this)**
-
-This protects against a casual visitor reading the page source or the network tab. It does **not** protect against someone who saves the ciphertext and brute-forces the password offline, or against sharing the password itself. Don't put anything here you'd be upset to see leak if a determined person got the password.
-
-**Updating the content**
-
-1. Create `scripts/confidential-content.local.json` (gitignored — never commit this) with the real report content, shaped like:
-   ```json
-   { "updated": "Month YYYY", "reports": [{ "title": "...", "tag": "...", "status": "...", "problem": "...", "approach": "...", "outcome": "..." }] }
-   ```
-2. Run `node scripts/encrypt-confidential.js "<password>"` — this reads the local plaintext file, encrypts it, and overwrites `assets/confidential-projects.json`.
-3. Commit only `assets/confidential-projects.json`. The plaintext source file must never be committed — it's covered by `.gitignore`.
-4. To rotate the password, just re-run the script with a new password (same content file or a new one).
+The password gate, `assets/confidential-projects.json`, and the "Request a deeper brief" link are gone. Masked Cox figures on Impact stay. `scripts/live-smoke.py` still requires HTTP 200 for the page, a stylesheet, a font, and the favicon, and it fails if the retired gate files return anything other than 404 or if the page still references them. The résumé, overflow, and console checks are unchanged.
 
 ## Deployment validation
 
