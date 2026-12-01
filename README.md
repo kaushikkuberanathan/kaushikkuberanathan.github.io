@@ -6,15 +6,15 @@ This repository hosts my personal product portfolio on GitHub Pages. The site is
 
 ## Positioning
 
-**Lead Product Manager, Digital Commerce & Platforms**
+**Lead Product Manager, Customer Experience**
 
-Open to senior product leadership (Lead / Group / Director) in Atlanta. The first screen leads with published proof — 5M+ MAU, +32% YoY eCommerce, 4× orders, $35M cloud modernization — plus Email and LinkedIn. The same numbers are the GitHub profile README’s “At a Glance” table.
+The first screen leads with what the work does for customers, then published proof — Cox apps at 5M+ monthly active users, +32% YoY app eCommerce revenue (2023–2025), 4× order volume since the app-native launch, and a $35M cloud modernization — plus Get in touch and LinkedIn. The GitHub profile README’s “At a Glance” table is a separate repo and is not updated here. No résumé PDF is published from this repository, and the site does not link to one.
 
 ## Site structure
 
 ```
 index.html                              # primary site markup and navigation
-assets/product-activity.js              # activity-tab installer (unused) and the unused résumé email gate
+assets/product-activity.js              # activity feed loader; Building in Public markup is not on the page
 assets/product-activity.css             # unused while Building in Public is removed (kept for reinstatement)
 assets/fonts/                           # self-hosted Inter (latin, OFL)
 assets/confidential-gate.css            # Confidential Projects presentation
@@ -26,7 +26,9 @@ scripts/a11y-check.mjs                  # axe-core check for every tab, the skip
 .github/workflows/live-smoke.yml        # local PR smoke + deployed main smoke
 .github/workflows/a11y.yml              # PR axe-core gate (fail on serious/critical)
 kaushik-headshot.jpg                    # hero headshot
-resume-lead-apps-script.gs              # unused Apps Script for the old résumé email gate (kept in the repo, not called)
+og-image.png                            # 1024×538 share image
+sitemap.xml                             # single-url sitemap for the homepage
+robots.txt                              # allows crawling and points at the sitemap
 icons/                                  # project, employer, and education logos
   dugout-lineup-logo.png                  # Dugout Lineup project card logo
   anna-university-logo.png                # Anna University education card logo
@@ -47,12 +49,12 @@ coaching-photo.jpg         # optional coaching photo (commented out by default)
 
 ## Main sections
 
-The primary nav is five tabs. The name, level, and Email / LinkedIn actions stay visible on every tab. Old hashes still resolve: `#tab-metrics` opens Impact at the headline proof, `#tab-learning` opens Experience at education, and `#tab-confidential` opens the Contact gate.
+The primary nav is five tabs. The name, title, and Get in touch / LinkedIn actions stay visible on every tab. Old hashes still resolve: `#tab-metrics` opens Impact at the headline proof, `#tab-learning` opens Experience at education, and `#tab-confidential` opens the Contact gate.
 
 - **Overview** — point of view (the AI operating principle, essay cards, and the 60%+ workflow), a short About, an explore grid, and operating principles.
-- **Impact** (button id `tab-enterprise`) — headline proof (5M+ MAU, +32% YoY, 4×, ~96% containment, ~75% title turnaround, $35M), supporting stats, flagship stories structured as problem / decision / outcome / role, the remaining impact stories, and colleague recommendations.
-- **Experience** — role cards, then education and certifications (formerly the Learning tab).
-- **Lab** (button id `tab-builder`, still the Product Lab panel) — builder signal and the projects grid.
+- **Impact** (button id `tab-enterprise`) — headline proof (Cox apps 5M+ monthly active users, app-wide +32% YoY eCommerce revenue for 2023–2025, app-wide 4× order volume since the app-native launch, ~96% digital self-service in 2023, a 75% reduction in title turnaround time, $35M), supporting stats, flagship stories structured as problem / decision / outcome / role, the remaining impact stories, and colleague recommendations.
+- **Experience** — role cards, then education and certifications (formerly the Learning tab). Current title: Lead Product Manager, Customer Experience.
+- **Lab** (button id `tab-builder`, still the Product Lab panel) — builder signal and the projects grid. Each card has a Live, Live sign-in, or Paused chip.
 - **Contact** — Email and LinkedIn; Follow the work; Next chapter; Beyond the work; and **Request a deeper brief**, the password-gated confidential reports (see below).
 
 ## Automated product activity (currently removed)
@@ -60,16 +62,9 @@ The primary nav is five tabs. The name, level, and Email / LinkedIn actions stay
 Product Lab previously had a **Building in Public** tab installed at runtime, showing a rolling view of shipped work combining Dugout Lineup delivery with this portfolio repo's own commit activity. It's removed for now — the presentation (metric tiles and trend chart, then later a stripped-down "north star" callout) never landed on something worth keeping alongside the rest of the site.
 
 - The `[data-product-activity]` markup section that `installActivityTab()` (in `assets/product-activity.js`) looks for has been deleted from `index.html`, so the tab no longer installs — the function no-ops gracefully rather than erroring.
-- `assets/product-activity.js` is still loaded. `installResumeGate()` is not called. The activity-tab functions are unused because the markup they look for is gone.
+- `assets/product-activity.js` is still loaded. The activity-tab functions are unused because the markup they look for is gone. If the feed cannot load, the status line has no outbound link.
 - `assets/product-activity.css` is unreferenced but kept in the repo.
 - The underlying data pipeline is untouched: `kaushikkuberanathan/lineup_generator`'s `generate-product-activity.mjs` still runs on its own schedule and publishes to this repo's `activity-data` branch, so reinstating the tab later is a markup/link-tag change, not a data-pipeline rebuild.
-
-## Résumé
-
-No résumé PDF is published from this repository, and the site does not link to one. Hero and Contact actions are Email and LinkedIn.
-
-- `installResumeGate()` remains in `assets/product-activity.js` and is not called.
-- `resume-lead-apps-script.gs` remains in the repo and is not called. It is the old Apps Script that logged an email and fetched a PDF. GitHub Pages does not run it.
 
 ## Confidential metrics
 
