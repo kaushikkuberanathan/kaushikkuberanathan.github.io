@@ -27,8 +27,7 @@ class ViewportResult:
     width: int
     height: int
     active_tab: str
-    resume_filename: str
-    resume_target: str | None
+    resume_link_count: int
     document_overflow_px: int
     console_errors: list[str]
 
@@ -116,12 +115,21 @@ def smoke_viewport(width: int, height: int) -> ViewportResult:
             const root = document.documentElement;
             const activeButton = document.querySelector('.tab-button.active');
             const panel = document.getElementById('panel-experience');
-            const resumeLink = document.querySelector('a.social-link.resume');
+            const resumeLinks = [...document.querySelectorAll('a')].filter((anchor) => {
+              const raw = anchor.getAttribute('href') || '';
+              let href = raw;
+              try { href = decodeURIComponent(raw); } catch (error) { href = raw; }
+              const label = (anchor.innerText || '').toLowerCase();
+              const blob = `${href} ${label}`.toLowerCase();
+              return anchor.classList.contains('resume')
+                || blob.includes('resume')
+                || blob.includes('résumé')
+                || /\\bcv\\b/.test(blob);
+            });
             return {
               activeTab: activeButton ? activeButton.id : null,
               panelActive: panel.classList.contains('active'),
-              resumeFilename: resumeLink ? resumeLink.getAttribute('download') : null,
-              resumeTarget: resumeLink ? resumeLink.getAttribute('target') : null,
+              resumeLinkCount: resumeLinks.length,
               documentOverflowPx: Math.max(0, root.scrollWidth - root.clientWidth),
             };
             """
@@ -136,10 +144,8 @@ def smoke_viewport(width: int, height: int) -> ViewportResult:
         failures: list[str] = []
         if state["activeTab"] != "tab-experience" or not state["panelActive"]:
             failures.append("Experience tab did not activate from the URL hash")
-        if state["resumeFilename"] is not None:
-            failures.append(f"Resume link should not force a download: {state['resumeFilename']}")
-        if state["resumeTarget"] != "_blank":
-            failures.append(f"Resume link should open view-only in a new tab: {state['resumeTarget']}")
+        if state["resumeLinkCount"] != 0:
+            failures.append(f"Resume link should be absent: {state['resumeLinkCount']} found")
         if state["documentOverflowPx"] > 1:
             failures.append(f"Document overflows viewport by {state['documentOverflowPx']}px")
         if console_errors:
@@ -152,8 +158,7 @@ def smoke_viewport(width: int, height: int) -> ViewportResult:
             width=width,
             height=height,
             active_tab=state["activeTab"],
-            resume_filename=state["resumeFilename"],
-            resume_target=state["resumeTarget"],
+            resume_link_count=state["resumeLinkCount"],
             document_overflow_px=state["documentOverflowPx"],
             console_errors=console_errors,
         )

@@ -1,3 +1,5 @@
+Superseded by the 2026-11-30 refresh. The résumé PDF is no longer published.
+
 # Kaushik Kuberanathan — portfolio UX review
 
 **Live site:** https://kaushikkuberanathan.github.io  

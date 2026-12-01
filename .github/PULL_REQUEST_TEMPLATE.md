@@ -8,8 +8,8 @@ Cycle PRs (a release branch merging to `main`) must reference repository **issue
 
 ## Test plan
 
--
+- [ ] Screen-reader listen-through of the Cox case card on Impact (native commerce story): with VoiceOver or NVDA, masked figures announce as redacted, no raw mask characters are read, and the figures are never exposed.
 
-## Evidence:
+## Smoke-test Evidence
 
 -
