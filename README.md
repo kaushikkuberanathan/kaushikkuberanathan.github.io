@@ -8,7 +8,7 @@ This repository hosts my personal product portfolio on GitHub Pages. The site is
 
 **Lead Product Manager, Digital Commerce & Platforms**
 
-Open to senior product leadership (Lead / Group / Director) in Atlanta. The first screen leads with published proof — 5M+ MAU, +32% YoY eCommerce, 4× orders, $35M cloud modernization — plus Email, LinkedIn, and the résumé. The same numbers are the GitHub profile README’s “At a Glance” table.
+Open to senior product leadership (Lead / Group / Director) in Atlanta. The first screen leads with published proof — 5M+ MAU, +32% YoY eCommerce, 4× orders, $35M cloud modernization — plus Email and LinkedIn. The same numbers are the GitHub profile README’s “At a Glance” table.
 
 ## Site structure
 
@@ -26,7 +26,6 @@ scripts/a11y-check.mjs                  # axe-core check for every tab, the skip
 .github/workflows/live-smoke.yml        # local PR smoke + deployed main smoke
 .github/workflows/a11y.yml              # PR axe-core gate (fail on serious/critical)
 kaushik-headshot.jpg                    # hero headshot
-Kaushik Kuberanathan - Resume.pdf       # résumé served by the "View résumé" CTA
 resume-lead-apps-script.gs              # unused Apps Script for the old résumé email gate (kept in the repo, not called)
 icons/                                  # project, employer, and education logos
   dugout-lineup-logo.png                  # Dugout Lineup project card logo
@@ -48,13 +47,13 @@ coaching-photo.jpg         # optional coaching photo (commented out by default)
 
 ## Main sections
 
-The primary nav is five tabs. The name, level, and Email / LinkedIn / résumé actions stay visible on every tab. Old hashes still resolve: `#tab-metrics` opens Impact at the headline proof, `#tab-learning` opens Experience at education, and `#tab-confidential` opens the Contact gate.
+The primary nav is five tabs. The name, level, and Email / LinkedIn actions stay visible on every tab. Old hashes still resolve: `#tab-metrics` opens Impact at the headline proof, `#tab-learning` opens Experience at education, and `#tab-confidential` opens the Contact gate.
 
 - **Overview** — point of view (the AI operating principle, essay cards, and the 60%+ workflow), a short About, an explore grid, and operating principles.
 - **Impact** (button id `tab-enterprise`) — headline proof (5M+ MAU, +32% YoY, 4×, ~96% containment, ~75% title turnaround, $35M), supporting stats, flagship stories structured as problem / decision / outcome / role, the remaining impact stories, and colleague recommendations.
 - **Experience** — role cards, then education and certifications (formerly the Learning tab).
 - **Lab** (button id `tab-builder`, still the Product Lab panel) — builder signal and the projects grid.
-- **Contact** — Email, LinkedIn, and a direct résumé link; Follow the work; Next chapter; Beyond the work; and **Request a deeper brief**, the password-gated confidential reports (see below).
+- **Contact** — Email and LinkedIn; Follow the work; Next chapter; Beyond the work; and **Request a deeper brief**, the password-gated confidential reports (see below).
 
 ## Automated product activity (currently removed)
 
@@ -67,10 +66,10 @@ Product Lab previously had a **Building in Public** tab installed at runtime, sh
 
 ## Résumé
 
-The "View résumé" links open `Kaushik Kuberanathan - Resume.pdf` directly in a new tab. There is no email gate and no forced download.
+No résumé PDF is published from this repository, and the site does not link to one. Hero and Contact actions are Email and LinkedIn.
 
 - `installResumeGate()` remains in `assets/product-activity.js` and is not called.
-- `resume-lead-apps-script.gs` remains in the repo and is not called. It is the old Apps Script that logged an email and sent a PDF copy. Optional “Email me a copy” on Contact is a `mailto:` link, not that script.
+- `resume-lead-apps-script.gs` remains in the repo and is not called. It is the old Apps Script that logged an email and fetched a PDF. GitHub Pages does not run it.
 
 ## Confidential metrics
 
