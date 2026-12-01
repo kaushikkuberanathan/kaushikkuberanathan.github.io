@@ -132,7 +132,6 @@
     section.querySelector('[data-activity-content]').hidden = false;
   }
 
-
   const installedSection = installActivityTab();
 
   async function init() {

@@ -8,7 +8,7 @@ This repository hosts my personal product portfolio on GitHub Pages. The site is
 
 **Lead Product Manager, Customer Experience**
 
-The first screen leads with what the work does for customers, then published proof — Cox apps at 5M+ monthly active users, +32% YoY app eCommerce revenue (2023–2025), 4× order volume since the app-native launch, and a $35M cloud modernization — plus Get in touch and LinkedIn. The GitHub profile README’s “At a Glance” table is a separate repo and is not updated here.
+The first screen leads with what the work does for customers, then published proof — Cox apps at 5M+ monthly active users, +32% YoY app eCommerce revenue (2023–2025), 4× order volume since the app-native launch, and a $35M cloud modernization — plus Get in touch and LinkedIn. The GitHub profile README’s “At a Glance” table is a separate repo and is not updated here. No résumé PDF is published from this repository, and the site does not link to one.
 
 ## Site structure
 
