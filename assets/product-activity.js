@@ -260,7 +260,7 @@
     section.querySelector('[data-activity-content]').hidden = false;
   }
 
-  // The résumé opens directly. installResumeGate() stays in this file, and
+  // No public résumé link. installResumeGate() stays in this file, and
   // resume-lead-apps-script.gs stays in the repo, but neither is called.
   // installResumeGate();
 

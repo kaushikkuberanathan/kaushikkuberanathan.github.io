@@ -10,6 +10,7 @@ import time
 import urllib.error
 import urllib.request
 from dataclasses import asdict, dataclass
+from urllib.parse import quote
 
 from selenium import webdriver
 from selenium.common.exceptions import TimeoutException
@@ -20,6 +21,9 @@ from selenium.webdriver.support.ui import WebDriverWait
 
 SITE_URL = os.environ.get("PORTFOLIO_SITE_URL", "https://kaushikkuberanathan.github.io/").rstrip("/") + "/"
 DEPLOY_WAIT_SECONDS = int(os.environ.get("PORTFOLIO_DEPLOY_WAIT_SECONDS", "300"))
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RESUME_PDF_NAME = "Kaushik Kuberanathan - Resume.pdf"
+RESUME_PDF_URL = f"{SITE_URL}{quote(RESUME_PDF_NAME)}"
 
 
 @dataclass
@@ -27,10 +31,31 @@ class ViewportResult:
     width: int
     height: int
     active_tab: str
-    resume_filename: str
-    resume_target: str | None
+    resume_link_count: int
+    resume_pdf_on_disk: bool
+    resume_pdf_status: int
     document_overflow_px: int
     console_errors: list[str]
+
+
+def fetch_status(url: str, timeout: int = 30) -> int:
+    separator = "&" if "?" in url else "?"
+    cache_busted = f"{url}{separator}smoke={int(time.time() * 1000)}"
+    request = urllib.request.Request(
+        cache_busted,
+        headers={
+            "Accept": "*/*",
+            "Cache-Control": "no-cache",
+            "Pragma": "no-cache",
+            "User-Agent": "portfolio-live-smoke/1.0",
+        },
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            response.read(64)
+            return response.status
+    except urllib.error.HTTPError as error:
+        return error.code
 
 
 def fetch_text(url: str, timeout: int = 30) -> tuple[int, str]:
@@ -112,16 +137,25 @@ def smoke_viewport(width: int, height: int) -> ViewportResult:
         wait.until(lambda browser: "active" in browser.find_element(By.ID, "panel-experience").get_attribute("class").split())
 
         state = driver.execute_script(
-            """
+            r"""
             const root = document.documentElement;
             const activeButton = document.querySelector('.tab-button.active');
             const panel = document.getElementById('panel-experience');
-            const resumeLink = document.querySelector('a.social-link.resume');
+            const resumeLinks = [...document.querySelectorAll('a')].filter((anchor) => {
+              const href = (anchor.getAttribute('href') || '').toLowerCase();
+              let decoded = href;
+              try { decoded = decodeURIComponent(href); } catch (error) { decoded = href; }
+              const label = (anchor.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+              return anchor.classList.contains('resume')
+                || href.includes('.pdf')
+                || decoded.includes('resume.pdf')
+                || label.includes('résumé')
+                || label.includes('resume');
+            });
             return {
               activeTab: activeButton ? activeButton.id : null,
               panelActive: panel.classList.contains('active'),
-              resumeFilename: resumeLink ? resumeLink.getAttribute('download') : null,
-              resumeTarget: resumeLink ? resumeLink.getAttribute('target') : null,
+              resumeLinkCount: resumeLinks.length,
               documentOverflowPx: Math.max(0, root.scrollWidth - root.clientWidth),
             };
             """
@@ -133,13 +167,18 @@ def smoke_viewport(width: int, height: int) -> ViewportResult:
             if entry.get("level") == "SEVERE"
         ]
 
+        resume_pdf_on_disk = os.path.isfile(os.path.join(REPO_ROOT, RESUME_PDF_NAME))
+        resume_pdf_status = fetch_status(RESUME_PDF_URL)
+
         failures: list[str] = []
         if state["activeTab"] != "tab-experience" or not state["panelActive"]:
             failures.append("Experience tab did not activate from the URL hash")
-        if state["resumeFilename"] is not None:
-            failures.append(f"Resume link should not force a download: {state['resumeFilename']}")
-        if state["resumeTarget"] != "_blank":
-            failures.append(f"Resume link should open view-only in a new tab: {state['resumeTarget']}")
+        if state["resumeLinkCount"] != 0:
+            failures.append(f"Résumé link should be absent, found {state['resumeLinkCount']}")
+        if resume_pdf_on_disk:
+            failures.append(f"Résumé PDF should be gone from the repo: {RESUME_PDF_NAME}")
+        if resume_pdf_status != 404:
+            failures.append(f"Résumé PDF should be gone (expected HTTP 404): {resume_pdf_status}")
         if state["documentOverflowPx"] > 1:
             failures.append(f"Document overflows viewport by {state['documentOverflowPx']}px")
         if console_errors:
@@ -152,8 +191,9 @@ def smoke_viewport(width: int, height: int) -> ViewportResult:
             width=width,
             height=height,
             active_tab=state["activeTab"],
-            resume_filename=state["resumeFilename"],
-            resume_target=state["resumeTarget"],
+            resume_link_count=state["resumeLinkCount"],
+            resume_pdf_on_disk=resume_pdf_on_disk,
+            resume_pdf_status=resume_pdf_status,
             document_overflow_px=state["documentOverflowPx"],
             console_errors=console_errors,
         )
