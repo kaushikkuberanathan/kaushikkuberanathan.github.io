@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-23T22:42:03.327Z",
+  "generatedAt": "2026-12-01T00:07:39.516Z",
   "repository": "kaushikkuberanathan/lineup_generator + kaushikkuberanathan/kaushikkuberanathan.github.io + kaushikkuberanathan/HomeAtlas",
   "repositories": [
     "kaushikkuberanathan/lineup_generator",
@@ -31,50 +31,6 @@
     "latestReleaseNotes": "The three most recent user-facing production releases, summarized from the first Shipping bullet; internal-only releases are excluded."
   },
   "months": [
-    {
-      "key": "2026-06",
-      "label": "Jun 2026",
-      "mergedPullRequests": 47,
-      "productImprovements": 0,
-      "productionReleases": 7,
-      "qualityImprovements": 31,
-      "developmentCommits": 31,
-      "otherPullRequests": 40,
-      "releaseNotes": [
-        {
-          "number": 334,
-          "title": "Release v2.5.30 — Demo All-Stars team",
-          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/334"
-        },
-        {
-          "number": 327,
-          "title": "Release v2.5.29 - brand mark on About tab + printed lineups",
-          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/327"
-        },
-        {
-          "number": 323,
-          "title": "Release v2.5.28 — Dugout Lineup brand mark across app + share surfaces",
-          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/323"
-        }
-      ],
-      "highlights": [
-        {
-          "number": 334,
-          "title": "Release v2.5.30 — Demo All-Stars team",
-          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/334"
-        },
-        {
-          "number": 327,
-          "title": "Release v2.5.29 - brand mark on About tab + printed lineups",
-          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/327"
-        },
-        {
-          "number": 323,
-          "title": "Release v2.5.28 — Dugout Lineup brand mark across app + share surfaces",
-          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/323"
-        }
-      ]
-    },
     {
       "key": "2026-07",
       "label": "Jul 2026",
@@ -213,8 +169,8 @@
       "mergedPullRequests": 517,
       "productImprovements": 57,
       "productionReleases": 26,
-      "qualityImprovements": 1005,
-      "developmentCommits": 1062,
+      "qualityImprovements": 979,
+      "developmentCommits": 1036,
       "otherPullRequests": 491,
       "releaseNotes": [
         {
@@ -254,114 +210,94 @@
     {
       "key": "2026-11",
       "label": "Nov 2026",
-      "mergedPullRequests": 248,
+      "mergedPullRequests": 259,
       "productImprovements": 80,
-      "productionReleases": 19,
-      "qualityImprovements": 892,
-      "developmentCommits": 972,
-      "otherPullRequests": 229,
+      "productionReleases": 21,
+      "qualityImprovements": 915,
+      "developmentCommits": 995,
+      "otherPullRequests": 238,
       "releaseNotes": [
+        {
+          "number": 3358,
+          "title": "Release 2026.11.13: Home buttons work right after signing in (#3347)",
+          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3358"
+        },
+        {
+          "number": 3354,
+          "title": "Release 2026.11.12 — verified game-day UX and QA remediation",
+          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3354"
+        },
         {
           "number": 3343,
           "title": "Release 2026.11.11: schedule delete undo, sign-in wording, and release prep",
           "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3343"
-        },
-        {
-          "number": 476,
-          "title": "Cleanup release 2026-11-21: EL notes on #473 and ux-events limits",
-          "url": "https://github.com/kaushikkuberanathan/Locado/pull/476"
-        },
-        {
-          "number": 473,
-          "title": "Release next 2026-11-20-b",
-          "url": "https://github.com/kaushikkuberanathan/Locado/pull/473"
         }
       ],
       "highlights": [
         {
+          "number": 3358,
+          "title": "Release 2026.11.13: Home buttons work right after signing in (#3347)",
+          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3358"
+        },
+        {
+          "number": 3354,
+          "title": "Release 2026.11.12 — verified game-day UX and QA remediation",
+          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3354"
+        },
+        {
           "number": 3343,
           "title": "Release 2026.11.11: schedule delete undo, sign-in wording, and release prep",
           "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3343"
-        },
-        {
-          "number": 476,
-          "title": "Cleanup release 2026-11-21: EL notes on #473 and ux-events limits",
-          "url": "https://github.com/kaushikkuberanathan/Locado/pull/476"
-        },
-        {
-          "number": 473,
-          "title": "Release next 2026-11-20-b",
-          "url": "https://github.com/kaushikkuberanathan/Locado/pull/473"
         }
       ]
+    },
+    {
+      "key": "2026-12",
+      "label": "Dec 2026",
+      "mergedPullRequests": 0,
+      "productImprovements": 0,
+      "productionReleases": 0,
+      "qualityImprovements": 0,
+      "developmentCommits": 0,
+      "otherPullRequests": 0,
+      "releaseNotes": [],
+      "highlights": []
     }
   ],
   "totals": {
-    "mergedPullRequests": 1872,
+    "mergedPullRequests": 1836,
     "productImprovements": 236,
-    "productionReleases": 132,
-    "qualityImprovements": 2230,
-    "developmentCommits": 2466
+    "productionReleases": 127,
+    "qualityImprovements": 2196,
+    "developmentCommits": 2432
   },
   "currentMonth": {
-    "key": "2026-11",
-    "label": "Nov 2026",
-    "mergedPullRequests": 248,
-    "productImprovements": 80,
-    "productionReleases": 19,
-    "qualityImprovements": 892,
-    "developmentCommits": 972,
-    "otherPullRequests": 229,
-    "releaseNotes": [
-      {
-        "number": 3343,
-        "title": "Release 2026.11.11: schedule delete undo, sign-in wording, and release prep",
-        "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3343"
-      },
-      {
-        "number": 476,
-        "title": "Cleanup release 2026-11-21: EL notes on #473 and ux-events limits",
-        "url": "https://github.com/kaushikkuberanathan/Locado/pull/476"
-      },
-      {
-        "number": 473,
-        "title": "Release next 2026-11-20-b",
-        "url": "https://github.com/kaushikkuberanathan/Locado/pull/473"
-      }
-    ],
-    "highlights": [
-      {
-        "number": 3343,
-        "title": "Release 2026.11.11: schedule delete undo, sign-in wording, and release prep",
-        "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3343"
-      },
-      {
-        "number": 476,
-        "title": "Cleanup release 2026-11-21: EL notes on #473 and ux-events limits",
-        "url": "https://github.com/kaushikkuberanathan/Locado/pull/476"
-      },
-      {
-        "number": 473,
-        "title": "Release next 2026-11-20-b",
-        "url": "https://github.com/kaushikkuberanathan/Locado/pull/473"
-      }
-    ]
+    "key": "2026-12",
+    "label": "Dec 2026",
+    "mergedPullRequests": 0,
+    "productImprovements": 0,
+    "productionReleases": 0,
+    "qualityImprovements": 0,
+    "developmentCommits": 0,
+    "otherPullRequests": 0,
+    "releaseNotes": [],
+    "highlights": []
   },
   "latestReleaseNotes": [
+    {
+      "number": 3358,
+      "title": "Release 2026.11.13: Home buttons work right after signing in (#3347)",
+      "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3358"
+    },
+    {
+      "number": 3354,
+      "title": "Release 2026.11.12 — verified game-day UX and QA remediation",
+      "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3354"
+    },
     {
       "number": 3343,
       "title": "Release 2026.11.11: schedule delete undo, sign-in wording, and release prep",
       "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3343"
-    },
-    {
-      "number": 476,
-      "title": "Cleanup release 2026-11-21: EL notes on #473 and ux-events limits",
-      "url": "https://github.com/kaushikkuberanathan/Locado/pull/476"
-    },
-    {
-      "number": 473,
-      "title": "Release next 2026-11-20-b",
-      "url": "https://github.com/kaushikkuberanathan/Locado/pull/473"
     }
   ]
 }
