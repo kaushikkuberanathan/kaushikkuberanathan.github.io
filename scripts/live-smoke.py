@@ -81,23 +81,39 @@ def wait_for_live_deployment() -> dict:
     while time.monotonic() < deadline:
         try:
             site_status, site_html = fetch_text(SITE_URL)
-            css_status, _ = fetch_text(f"{SITE_URL}assets/confidential-gate.css")
-            favicon_status, _ = fetch_text(f"{SITE_URL}favicon.ico")
+            css_status = fetch_status(f"{SITE_URL}assets/product-activity.css")
+            font_status = fetch_status(f"{SITE_URL}assets/fonts/inter-400.woff2")
+            favicon_status = fetch_status(f"{SITE_URL}favicon.ico")
+            gate_css_status = fetch_status(f"{SITE_URL}assets/confidential-gate.css")
+            gate_js_status = fetch_status(f"{SITE_URL}assets/confidential-gate.js")
+            gate_json_status = fetch_status(f"{SITE_URL}assets/confidential-projects.json")
 
             deployed = all(
                 [
                     site_status == 200,
                     css_status == 200,
+                    font_status == 200,
                     favicon_status == 200,
-                    "assets/confidential-gate.js" in site_html,
+                    gate_css_status == 404,
+                    gate_js_status == 404,
+                    gate_json_status == 404,
+                    "assets/confidential-gate.js" not in site_html,
+                    "Request a deeper brief" not in site_html,
+                    "confidential-projects.json" not in site_html,
                     'id="tab-overview"' in site_html,
+                    'class="confidential-figure"' in site_html,
+                    'role="img"' in site_html,
                 ]
             )
             if deployed:
                 return {
                     "siteStatus": site_status,
                     "cssStatus": css_status,
+                    "fontStatus": font_status,
                     "faviconStatus": favicon_status,
+                    "retiredGateCssStatus": gate_css_status,
+                    "retiredGateJsStatus": gate_js_status,
+                    "retiredGateJsonStatus": gate_json_status,
                 }
             last_error = "live endpoints responded but did not contain the expected portfolio markers"
         except (urllib.error.URLError, TimeoutError, OSError) as error:
