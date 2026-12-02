@@ -7,6 +7,21 @@
 <meta content="Lead Product Manager, Customer Experience in Atlanta. I make customer journeys across apps and web simpler — digital commerce, platforms, and enterprise transformation." name="description"/>
 <link href="https://kaushikkuberanathan.github.io/" rel="canonical"/>
 <meta content="#172033" name="theme-color"/>
+<script>
+    /* Saved theme, before first paint. Light is the default.
+       The two colors match --theme-color in :root and :root[data-theme="dark"]. */
+    (function () {
+      var theme = "light";
+      try {
+        if (localStorage.getItem("theme") === "dark") theme = "dark";
+      } catch (err) {
+        theme = "light";
+      }
+      if (theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#10151e" : "#172033");
+    })();
+</script>
 <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="favicon-16.png" rel="icon" sizes="16x16" type="image/png"/>
@@ -73,28 +88,111 @@
       src: url("assets/fonts/inter-800.woff2") format("woff2");
       unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
+    /* Theme tokens. Light lives on :root. Dark reuses these names under
+       :root[data-theme="dark"] — there is no second palette.
+       Text colors (--green, --accent, …) lighten in dark mode. The matching
+       --*-fill chips stay dark so white glyphs on them keep 4.5:1.
+       --logo-plate stays white in both themes. Logos are never inverted.
+       --on-ink is the glyph color on an --ink fill (primary button, active tab). */
     :root {
+      color-scheme: light;
       --page: #eceef2;
-      --card: #fff;
+      --card: #ffffff;
+      --surface: #fafbfc;
+      --surface-cool: #fbfcfe;
+      --surface-muted: #f6f7f9;
+      --code-bg: #f7f7f8;
+      --gray-soft: #f1f2f4;
+      --tabs-bg: rgba(244, 245, 247, 0.95);
       --ink: #172033;
+      --on-ink: #ffffff;
+      --on-fill: #ffffff;
+      --ink-soft: #5d6578; /* 12px text: --muted is 4.28:1 on --page; this clears 4.5:1 */
       --muted: #667085;
-      --muted-2: #8a94a6;
+      --muted-2: #848c9a;
       --border: #e5e7eb;
+      --border-strong: #cfd5df;
+      --border-dashed: #d5dae3;
+      --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 12px rgba(16, 24, 40, 0.06);
       --accent: #2563eb;
       --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --accent-fill: #2563eb;
       --green: #147a3d;
       --green-soft: #eaf7ef;
+      --green-border: #bfebcf;
+      --green-fill: #147a3d;
       --amber: #a15c00;
       --amber-soft: #fff4df;
+      --amber-border: #f4d19a;
+      --amber-fill: #a15c00;
       --red: #b42318;
       --red-soft: #fff1f0;
+      --red-border: #ffcdc7;
+      --red-fill: #b42318;
       --blue: #1d4ed8;
       --blue-soft: #eff6ff;
+      --blue-fill: #1d4ed8;
       --purple: #6d28d9;
-      --purple-soft: #f4efff;
+      --purple-soft: #f6f2ff; /* was #f4efff; muted text on that fill was 4.42:1 */
+      --purple-border: #ddd0ff;
+      --purple-fill: #6d28d9;
+      --muted-fill: #5d6578;
+      --logo-plate: #ffffff;
+      --fallback-bg: linear-gradient(135deg, #eef2f7 0%, #ffffff 100%);
+      --linkedin: #0a66c2;
+      --github: #24292f;
+      --uf: #0021a5;
+      --uf-soft: #eef1fb;
+      --uf-border: #c9d4f3;
+      --toggle-border: #738099;
+      --theme-color: #172033;
       --radius: 10px;
       --font-sans: Inter, "Segoe UI Variable", "Aptos", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-display: "Segoe UI Variable Display", "Aptos Display", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Dark palette. Same token names as :root. Fills, the logo plate, and
+       brand marks (--linkedin, --github, --uf, --*-fill) are inherited. */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #10151e;
+      --card: #1b2433;
+      --surface: #243044;
+      --surface-cool: #212b3e;
+      --surface-muted: #182232;
+      --code-bg: #121822;
+      --gray-soft: #2a3446;
+      --tabs-bg: rgba(16, 21, 30, 0.92);
+      --ink: #eef3f9;
+      --on-ink: #10151e;
+      --ink-soft: #d3dbe6;
+      --muted: #c4d0df;
+      --muted-2: #a8b6c9;
+      --border: #66707e;
+      --border-strong: #8d9eb4;
+      --border-dashed: #7d8da3;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.38);
+      --accent: #b9ccff;
+      --accent-soft: #22365c;
+      --accent-border: #6d8ed2;
+      --green: #8ee3b3;
+      --green-soft: #123226;
+      --green-border: #3d8c62;
+      --amber: #f5c56e;
+      --amber-soft: #3a2910;
+      --amber-border: #c48a2e;
+      --red: #ffc2ba;
+      --red-soft: #3f1e1b;
+      --red-border: #c26359;
+      --blue: #b9ccff;
+      --blue-soft: #22365c;
+      --purple: #dcc8ff;
+      --purple-soft: #2f264f;
+      --purple-border: #9778d2;
+      --fallback-bg: linear-gradient(135deg, #243044 0%, #1b2433 100%);
+      --theme-color: #10151e;
+      --toggle-border: #c5d0e0;
     }
 
     * { box-sizing: border-box; }
@@ -128,10 +226,10 @@
       border-radius: var(--radius);
       padding: 24px;
       margin-bottom: 18px;
-      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 12px rgba(16, 24, 40, 0.06);
+      box-shadow: var(--shadow);
     }
 
-    header.card { padding: 30px; }
+    header.card { padding: 30px; position: relative; }
 
     .hero {
       display: grid;
@@ -194,7 +292,7 @@
       justify-content: center;
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid #bfdbfe;
+      border: 1px solid var(--accent-border);
       font-size: 12px;
       flex: 0 0 auto;
     }
@@ -203,7 +301,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
-      background: #fbfcfe;
+      background: var(--surface-cool);
     }
 
     .initials {
@@ -211,7 +309,7 @@
       height: 54px;
       border-radius: 15px;
       background: var(--ink);
-      color: white;
+      color: var(--on-ink);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -281,7 +379,7 @@
     .education-card {
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      background: #fafbfc;
+      background: var(--surface);
       padding: 18px;
       display: grid;
       grid-template-columns: 58px 1fr;
@@ -301,7 +399,7 @@
       object-fit: contain;
       display: block;
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--logo-plate);
       padding: 6px;
     }
 
@@ -314,20 +412,20 @@
       font-size: 19px;
       color: var(--accent);
       background: var(--accent-soft);
-      border: 1px solid #bfdbfe;
+      border: 1px solid var(--accent-border);
       letter-spacing: -0.02em;
     }
 
     .education-monogram.uf {
-      color: #0021a5;
-      background: #eef1fb;
-      border-color: #c9d4f3;
+      color: var(--uf);
+      background: var(--uf-soft);
+      border-color: var(--uf-border);
     }
 
     .education-monogram.au {
-      color: #6d28d9;
+      color: var(--purple);
       background: var(--purple-soft);
-      border-color: #ddd0ff;
+      border-color: var(--purple-border);
     }
 
     .education-school {
@@ -386,25 +484,28 @@
     }
 
     .social-link svg { width: 17px; height: 17px; display: block; flex: 0 0 auto; }
-    .social-link.linkedin svg .mark-bg { fill: #0a66c2; }
-    .social-link.github svg .mark-bg { fill: #24292f; }
-    .social-link.email svg .mark-bg { fill: var(--blue); }
-    .social-link.phone svg .mark-bg { fill: var(--amber); }
-    .social-link.web svg .mark-bg { fill: var(--purple); }
-    .social-link.gpt svg .mark-bg { fill: var(--green); }
+    .social-link svg .mark-fg { stroke: var(--on-fill); }
+    .mark-fg-text { fill: var(--on-fill); }
+    .mark-fill-green { fill: var(--green-fill); }
+    .social-link.linkedin svg .mark-bg { fill: var(--linkedin); }
+    .social-link.github svg .mark-bg { fill: var(--github); }
+    .social-link.email svg .mark-bg { fill: var(--blue-fill); }
+    .social-link.phone svg .mark-bg { fill: var(--amber-fill); }
+    .social-link.web svg .mark-bg { fill: var(--purple-fill); }
+    .social-link.gpt svg .mark-bg { fill: var(--green-fill); }
     .social-link.primary-cta {
       background: var(--ink);
-      color: #fff;
+      color: var(--on-ink);
       border-color: var(--ink);
     }
-    .social-link.primary-cta svg .mark-bg { fill: #fff; }
-    .social-link.primary-cta svg .mark-stroke { stroke: var(--ink); }
+    .social-link.primary-cta svg .mark-bg { fill: var(--on-ink); }
+    .social-link.primary-cta svg .mark-fg { stroke: var(--ink); }
     .social-link.secondary-cta {
       background: var(--accent-soft);
       color: var(--accent);
-      border-color: #bfdbfe;
+      border-color: var(--accent-border);
     }
-    .social-link.secondary-cta svg .mark-bg { fill: var(--accent); }
+    .social-link.secondary-cta svg .mark-bg { fill: var(--accent-fill); }
 
     .identity-cluster {
       display: flex;
@@ -412,6 +513,8 @@
       gap: 12px;
       margin-bottom: 12px;
       flex-wrap: wrap;
+      /* Room for the absolute theme button so the name cannot run under it. */
+      padding-right: 56px;
     }
 
     .identity-photo-wrap {
@@ -437,7 +540,7 @@
       object-fit: cover;
       display: block;
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--logo-plate);
     }
 
     .identity-fallback {
@@ -445,7 +548,7 @@
       align-items: center;
       justify-content: center;
       border: 1px solid var(--border);
-      background: linear-gradient(135deg, #eef2f7 0%, #ffffff 100%);
+      background: var(--fallback-bg);
       color: var(--ink);
       font-weight: 900;
       letter-spacing: -0.03em;
@@ -453,14 +556,14 @@
 
     .identity-photo-fallback {
       background: var(--ink);
-      color: #fff;
+      color: var(--on-ink);
       font-size: 22px;
     }
 
     .identity-logo-fallback {
       color: var(--green);
       background: var(--green-soft);
-      border-color: #bfebcf;
+      border-color: var(--green-border);
       font-size: 15px;
       font-weight: 850;
       letter-spacing: 0;
@@ -470,7 +573,7 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(244, 245, 247, 0.95);
+      background: var(--tabs-bg);
       border-bottom: 1px solid var(--border);
       padding: 10px 0;
       backdrop-filter: blur(8px);
@@ -503,9 +606,9 @@
       justify-content: center;
     }
 
-    .tab-button:hover { color: var(--ink); border-color: #cfd5df; }
+    .tab-button:hover { color: var(--ink); border-color: var(--border-strong); }
     .tab-button.active {
-      color: #fff;
+      color: var(--on-ink);
       background: var(--ink);
       border-color: var(--ink);
     }
@@ -542,7 +645,7 @@
     }
 
     .metric {
-      background: #fafbfc;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
@@ -584,13 +687,13 @@
       white-space: nowrap;
     }
 
-    .pill.green { color: var(--green); background: var(--green-soft); border-color: #bfebcf; }
-    .pill.amber { color: var(--amber); background: var(--amber-soft); border-color: #f4d19a; }
-    .pill.red { color: var(--red); background: var(--red-soft); border-color: #ffcdc7; }
-    .pill.blue { color: var(--blue); background: var(--blue-soft); border-color: #bfdbfe; }
-    .pill.purple { color: var(--purple); background: var(--purple-soft); border-color: #ddd0ff; }
-    /* --muted on this fill is 4.44:1; 12px bold text needs 4.5:1. */
-    .pill.gray { color: #5d6578; background: #f1f2f4; border-color: var(--border); }
+    .pill.green { color: var(--green); background: var(--green-soft); border-color: var(--green-border); }
+    .pill.amber { color: var(--amber); background: var(--amber-soft); border-color: var(--amber-border); }
+    .pill.red { color: var(--red); background: var(--red-soft); border-color: var(--red-border); }
+    .pill.blue { color: var(--blue); background: var(--blue-soft); border-color: var(--accent-border); }
+    .pill.purple { color: var(--purple); background: var(--purple-soft); border-color: var(--purple-border); }
+    /* ink-soft clears 4.5:1 here; muted does not. */
+    .pill.gray { color: var(--ink-soft); background: var(--gray-soft); border-color: var(--border); }
 
     .cert-pill { gap: 6px; }
     .cert-pill-icon { width: 14px; height: 14px; object-fit: contain; flex: 0 0 auto; }
@@ -656,7 +759,7 @@
       gap: 6px;
       color: var(--accent);
       background: var(--accent-soft);
-      border: 1px solid #bfdbfe;
+      border: 1px solid var(--accent-border);
       border-radius: 999px;
       padding: 6px 9px;
       font-size: 12px;
@@ -689,7 +792,7 @@
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
-    .explore-card:hover { border-color: #cfd5df; transform: translateY(-1px); }
+    .explore-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
     .explore-card.green { border-left-color: var(--green); }
     .explore-card.amber { border-left-color: var(--amber); }
     .explore-card.blue { border-left-color: var(--blue); }
@@ -703,7 +806,7 @@
 
     code {
       font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-      background: #f7f7f8;
+      background: var(--code-bg);
       border: 1px solid var(--border);
       border-radius: 6px;
       color: var(--ink);
@@ -768,7 +871,7 @@
     .project-card {
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      background: #fafbfc;
+      background: var(--surface);
       padding: 18px;
       min-height: 200px;
       display: flex;
@@ -793,14 +896,14 @@
       font-weight: 850;
       font-size: 14px;
       flex: 0 0 auto;
-      color: #fff;
+      color: var(--on-fill);
       letter-spacing: -0.02em;
     }
-    .project-icon.green { background: var(--green); }
-    .project-icon.blue { background: var(--blue); }
-    .project-icon.purple { background: var(--purple); }
-    .project-icon.amber { background: var(--amber); }
-    .project-icon.gray { background: var(--muted); }
+    .project-icon.green { background: var(--green-fill); }
+    .project-icon.blue { background: var(--blue-fill); }
+    .project-icon.purple { background: var(--purple-fill); }
+    .project-icon.amber { background: var(--amber-fill); }
+    .project-icon.gray { background: var(--muted-fill); }
 
     .hero-tagline {
       color: var(--muted);
@@ -815,9 +918,9 @@
     .project-card.muted .project-title { color: var(--muted); }
 
     .project-card.experiment {
-      background: #f6f7f9;
+      background: var(--surface-muted);
       border-style: dashed;
-      border-color: #d5dae3;
+      border-color: var(--border-dashed);
       min-height: 0;
       padding: 14px;
       gap: 8px;
@@ -858,7 +961,7 @@
       border-radius: 14px;
       object-fit: contain;
       display: block;
-      background: #fff;
+      background: var(--logo-plate);
       border: 1px solid var(--border);
       padding: 5px;
       flex: 0 0 auto;
@@ -871,16 +974,16 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
+      color: var(--on-fill);
       font-weight: 900;
       font-size: 14px;
       flex: 0 0 auto;
     }
-    .project-logo-fallback.green { background: var(--green); }
-    .project-logo-fallback.blue { background: var(--blue); }
-    .project-logo-fallback.purple { background: var(--purple); }
-    .project-logo-fallback.amber { background: var(--amber); }
-    .project-logo-fallback.gray { background: var(--muted); }
+    .project-logo-fallback.green { background: var(--green-fill); }
+    .project-logo-fallback.blue { background: var(--blue-fill); }
+    .project-logo-fallback.purple { background: var(--purple-fill); }
+    .project-logo-fallback.amber { background: var(--amber-fill); }
+    .project-logo-fallback.gray { background: var(--muted-fill); }
 
     .project-status { align-self: flex-start; margin-bottom: 8px; }
     .project-title { font-size: 17px; margin: 0; font-weight: 850; }
@@ -898,7 +1001,7 @@
     .signal {
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      background: #fafbfc;
+      background: var(--surface);
       padding: 16px 18px;
       display: flex;
       flex-direction: column;
@@ -962,7 +1065,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px 18px;
-      background: #fbfcfe;
+      background: var(--surface-cool);
     }
     .community-item .ci-title {
       font-weight: 800;
@@ -1001,18 +1104,60 @@
 
 
     .footer {
-      /* --muted (#667085) is 4.28:1 on --page; 12px text needs 4.5:1. */
-      color: #5d6578;
+      color: var(--ink-soft);
       font-size: 12px;
       text-align: center;
       margin: 22px 0 4px;
     }
 
     @media print {
-      body { background: #fff; }
+      :root,
+      :root[data-theme="dark"] {
+      /* print-light-palette: dark overrides, restored to the light values */
+      color-scheme: light;
+      --page: #eceef2;
+      --card: #ffffff;
+      --surface: #fafbfc;
+      --surface-cool: #fbfcfe;
+      --surface-muted: #f6f7f9;
+      --code-bg: #f7f7f8;
+      --gray-soft: #f1f2f4;
+      --tabs-bg: rgba(244, 245, 247, 0.95);
+      --ink: #172033;
+      --on-ink: #ffffff;
+      --ink-soft: #5d6578;
+      --muted: #667085;
+      --muted-2: #848c9a;
+      --border: #e5e7eb;
+      --border-strong: #cfd5df;
+      --border-dashed: #d5dae3;
+      --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 12px rgba(16, 24, 40, 0.06);
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --green: #147a3d;
+      --green-soft: #eaf7ef;
+      --green-border: #bfebcf;
+      --amber: #a15c00;
+      --amber-soft: #fff4df;
+      --amber-border: #f4d19a;
+      --red: #b42318;
+      --red-soft: #fff1f0;
+      --red-border: #ffcdc7;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --purple: #6d28d9;
+      --purple-soft: #f6f2ff;
+      --purple-border: #ddd0ff;
+      --fallback-bg: linear-gradient(135deg, #eef2f7 0%, #ffffff 100%);
+      --theme-color: #172033;
+      --toggle-border: #738099;
+      }
+      body { background: var(--page); }
       .page { width: 100%; margin: 0; }
-      .tabs-shell { position: static; background: #fff; }
+      .tabs-shell { position: static; background: var(--card); }
       .tabs { display: none; }
+      .theme-toggle { display: none; }
       .tab-panel { display: block !important; }
       .card, .metric, .status-row, .callout, .project-card, .experience-card, .action-list li, .signal, .thread { break-inside: avoid; }
       .social-link { text-decoration: none; }
@@ -1029,7 +1174,7 @@
     .experience-card {
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      background: #fafbfc;
+      background: var(--surface);
       padding: 20px;
       scroll-margin-top: 92px;
     }
@@ -1054,7 +1199,7 @@
       object-fit: contain;
       display: block;
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--logo-plate);
       padding: 6px;
     }
 
@@ -1067,7 +1212,7 @@
       font-size: 15px;
       color: var(--accent);
       background: var(--accent-soft);
-      border: 1px solid #bfdbfe;
+      border: 1px solid var(--accent-border);
       letter-spacing: -0.02em;
     }
 
@@ -1112,7 +1257,7 @@
     .experience-highlight {
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      background: #fbfcfe;
+      background: var(--surface-cool);
       padding: 14px 16px;
     }
 
@@ -1173,7 +1318,7 @@
       left: 50%;
       transform: translateX(-50%);
       background: var(--ink);
-      color: #fff;
+      color: var(--on-ink);
       font-size: 11.5px;
       font-weight: 600;
       line-height: 1.4;
@@ -1225,7 +1370,7 @@
       bottom: calc(100% + 8px);
       left: 0;
       background: var(--ink);
-      color: #fff;
+      color: var(--on-ink);
       font-size: 11.5px;
       font-weight: 600;
       line-height: 1.4;
@@ -1297,7 +1442,7 @@
       padding: 12px 14px;
       border-radius: var(--radius);
       border-left: 3px solid var(--border);
-      background: #fafbfc;
+      background: var(--surface);
     }
 
     .initiative-theme-group.theme-green { border-left-color: var(--green); background: var(--green-soft); }
@@ -1350,7 +1495,7 @@
       top: 8px;
       transform: translateY(-160%);
       background: var(--ink);
-      color: #fff;
+      color: var(--on-ink);
       padding: 10px 14px;
       min-height: 44px;
       border-radius: 8px;
@@ -1376,12 +1521,12 @@
     .label-short { display: none; }
 
     .social-link.linkedin-cta {
-      background: #0a66c2;
-      color: #fff;
-      border-color: #0a66c2;
+      background: var(--linkedin);
+      color: var(--on-fill);
+      border-color: var(--linkedin);
     }
-    .social-link.linkedin-cta svg .mark-bg { fill: #fff; }
-    .social-link.linkedin-cta svg text { fill: #0a66c2; }
+    .social-link.linkedin-cta svg .mark-bg { fill: var(--on-fill); }
+    .social-link.linkedin-cta svg .mark-fg-text { fill: var(--linkedin); }
 
     .hero-card .hero-tagline { color: var(--ink); margin-top: 6px; }
     .hero-pitch {
@@ -1393,7 +1538,7 @@
     .hero-card .proof-grid { margin-top: 16px; }
     .hero-card .metric { min-height: 0; }
     a.metric { color: inherit; }
-    a.metric:hover { border-color: #cfd5df; }
+    a.metric:hover { border-color: var(--border-strong); }
 
     .metric-grid.proof-six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     @media (min-width: 780px) {
@@ -1428,11 +1573,11 @@
       display: block;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      background: #fafbfc;
+      background: var(--surface);
       padding: 14px 16px;
       color: inherit;
     }
-    .essay-card:hover { border-color: #cfd5df; }
+    .essay-card:hover { border-color: var(--border-strong); }
     .essay-date {
       color: var(--muted);
       font-size: 11px;
@@ -1493,7 +1638,7 @@
     .contact-action {
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      background: #fafbfc;
+      background: var(--surface);
       padding: 14px;
       display: flex;
       flex-direction: column;
@@ -1504,6 +1649,57 @@
     .copy-note a { color: var(--accent); font-weight: 750; }
 
     #headline-proof, #point-of-view, #learning, #top { scroll-margin-top: 92px; }
+
+    /* Theme button. A 44px circle in the hero corner.
+       Moon means the click switches to dark. Sun means it switches to light.
+       Dark is the pressed state: filled with --ink, glyph in --on-ink.
+       No System state: aria-pressed stays binary, and the head script is only
+       a localStorage read. Light remains the default for a first visit. */
+    .theme-toggle {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid var(--toggle-border);
+      background: var(--card);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      line-height: 0;
+    }
+    .theme-toggle:hover { background: var(--surface); }
+    .theme-icon { width: 20px; height: 20px; display: block; }
+    .theme-icon-sun { display: none; }
+    :root[data-theme="dark"] .theme-toggle {
+      background: var(--ink);
+      color: var(--on-ink);
+      border-color: var(--ink);
+    }
+    :root[data-theme="dark"] .theme-toggle:hover { background: var(--ink); }
+    :root[data-theme="dark"] .theme-icon-moon { display: none; }
+    :root[data-theme="dark"] .theme-icon-sun { display: block; }
+    /* Headshot and cert art stay on a light plate in dark mode. Never invert. */
+    :root[data-theme="dark"] .identity-photo {
+      border-color: var(--logo-plate);
+      box-shadow: 0 0 0 3px var(--logo-plate);
+    }
+    :root[data-theme="dark"] img.cert-pill-icon {
+      background: var(--logo-plate);
+      border-radius: 3px;
+      padding: 1px;
+      box-sizing: content-box;
+    }
+    @media (max-width: 779px) {
+      .theme-toggle { top: 10px; right: 10px; }
+    }
 </style>
 </head>
 <body>
@@ -1530,6 +1726,10 @@
     <div class="eyebrow">Product Portfolio</div>
     <h1>Kaushik Kuberanathan</h1>
   </div>
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme" title="Switch to dark theme">
+    <svg class="theme-icon theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7.2 7.2 0 1 0 21 14.5z"></path></svg>
+    <svg class="theme-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"></circle><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" d="M12 2.6v2.2M12 19.2v2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.8 19.2l1.6-1.6M17.6 6.4l1.6-1.6"></path></svg>
+  </button>
 </div>
 <p class="positioning">Lead Product Manager, Customer Experience</p>
 <p class="hero-tagline">I make customer journeys across apps and web simpler · Atlanta, GA</p>
@@ -1560,11 +1760,11 @@
 </div>
 <div aria-label="Primary actions" class="contact-row">
 <a class="social-link primary-cta" href="mailto:kaushik.kuberanathan@gmail.com?subject=Portfolio%20%2F%20Conversation">
-<svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><path d="M5 8.2h14v8.1H5z" fill="none" stroke="#172033" stroke-width="1.7"></path><path d="M5.5 8.7 12 13l6.5-4.3" fill="none" stroke="#172033" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><path d="M5 8.2h14v8.1H5z" fill="none" class="mark-fg" stroke-width="1.7"></path><path d="M5.5 8.7 12 13l6.5-4.3" fill="none" class="mark-fg" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg>
 <span class="label-full">Get in touch</span><span class="label-short">Get in touch</span>
 </a>
 <a class="social-link linkedin linkedin-cta" href="https://www.linkedin.com/in/kaushikkumarkuberanathan/" rel="noreferrer" target="_blank">
-<svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><text fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="800" x="6.7" y="17">in</text></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><text class="mark-fg-text" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="800" x="6.7" y="17">in</text></svg>
 LinkedIn
 </a>
 </div>
@@ -2284,7 +2484,7 @@ LinkedIn
 </article>
 </div>
 <div class="experience-section-link">
-<a class="social-link linkedin" href="https://www.linkedin.com/in/kaushikkumarkuberanathan/details/experience/" rel="noreferrer" target="_blank" aria-label="View full career history on LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><text fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="800" x="6.7" y="17">in</text></svg>View full career history on LinkedIn</a>
+<a class="social-link linkedin" href="https://www.linkedin.com/in/kaushikkumarkuberanathan/details/experience/" rel="noreferrer" target="_blank" aria-label="View full career history on LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><text class="mark-fg-text" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="800" x="6.7" y="17">in</text></svg>View full career history on LinkedIn</a>
 </div>
 </section>
 
@@ -2354,7 +2554,7 @@ LinkedIn
 <p class="cert-group-copy">Business analysis, quality, operating model, and continuous improvement foundations.</p>
 <div class="cert-list">
 <span class="pill amber cert-pill"><img alt="IIBA logo" class="cert-pill-icon" src="icons/iiba-logo.svg"/>CBAP®</span>
-<span class="pill amber cert-pill"><svg aria-hidden="true" class="cert-pill-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" fill="#147a3d" r="8"></circle><text fill="#fff" font-family="Arial, sans-serif" font-size="7" font-weight="800" text-anchor="middle" x="8" y="10.7">6σ</text></svg>Six Sigma Green Belt</span>
+<span class="pill amber cert-pill"><svg aria-hidden="true" class="cert-pill-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" class="mark-fill-green" r="8"></circle><text class="mark-fg-text" font-family="Arial, sans-serif" font-size="7" font-weight="800" text-anchor="middle" x="8" y="10.7">6σ</text></svg>Six Sigma Green Belt</span>
 <span class="pill green">API / system-design fluency</span>
 <span class="pill green">Analytics &amp; experimentation</span>
 </div>
@@ -2384,7 +2584,7 @@ LinkedIn
 </div>
 <div class="link-row">
 <a aria-label="Dugout Lineup live app" class="social-link web" href="https://dugoutlineup.com" rel="noreferrer" target="_blank">
-<svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><path d="M6 15.5 18 6.5M8 18l10-10M5 19c2.3-3.7 2.2-7.2 7.2-12.2" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1.6"></path></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><path d="M6 15.5 18 6.5M8 18l10-10M5 19c2.3-3.7 2.2-7.2 7.2-12.2" fill="none" class="mark-fg" stroke-linecap="round" stroke-width="1.6"></path></svg>
 Live app
 </a>
 <button class="evidence-link" data-scroll-target="project-career-gpt" data-tab-target="builder">View AI Career GPT</button>
@@ -2412,7 +2612,7 @@ Live app
 </ul>
 <div class="link-row">
 <a aria-label="Dugout Lineup live app" class="social-link web" href="https://dugoutlineup.com" rel="noreferrer" target="_blank">
-<svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><path d="M6 15.5 18 6.5M8 18l10-10M5 19c2.3-3.7 2.2-7.2 7.2-12.2" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1.6"></path></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><path d="M6 15.5 18 6.5M8 18l10-10M5 19c2.3-3.7 2.2-7.2 7.2-12.2" fill="none" class="mark-fg" stroke-linecap="round" stroke-width="1.6"></path></svg>
                 Live app
               </a>
 </div>
@@ -2434,11 +2634,11 @@ Live app
 </ul>
 <div class="link-row">
 <a aria-label="Career Strategy Custom GPT" class="social-link gpt" href="https://chatgpt.com/g/g-69149958111c81918774f96ef886d90e-kaushik-s-career-strategy-team" rel="noreferrer" target="_blank">
-<svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><circle cx="12" cy="12" fill="none" r="5" stroke="#fff" stroke-width="1.7"></circle></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><circle cx="12" cy="12" fill="none" r="5" class="mark-fg" stroke-width="1.7"></circle></svg>
                 Try the GPT
               </a>
 <a aria-label="Career Strategy repository" class="social-link github" href="https://github.com/kaushikkuberanathan/kaushik-career-strategy-team" rel="noreferrer" target="_blank">
-<svg aria-hidden="true" viewBox="0 0 24 24"><circle class="mark-bg" cx="12" cy="12" r="12"></circle><path d="M8.2 18.8c0-.9 0-1.7.1-2.2-1.9.4-2.3-.8-2.3-.8-.3-.8-.8-1-.8-1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.8.9 2.3.7.1-.5.3-.9.5-1.1-1.5-.2-3.1-.8-3.1-3.4 0-.8.3-1.4.8-1.9-.1-.2-.4-1 .1-1.9 0 0 .7-.2 2.1.8.6-.2 1.3-.3 1.9-.3.7 0 1.3.1 1.9.3 1.5-1 2.1-.8 2.1-.8.4 1 .2 1.7.1 1.9.5.5.8 1.1.8 1.9 0 2.6-1.6 3.2-3.1 3.4.3.3.5.7.5 1.5v2.6" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"></path></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24"><circle class="mark-bg" cx="12" cy="12" r="12"></circle><path d="M8.2 18.8c0-.9 0-1.7.1-2.2-1.9.4-2.3-.8-2.3-.8-.3-.8-.8-1-.8-1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.8.9 2.3.7.1-.5.3-.9.5-1.1-1.5-.2-3.1-.8-3.1-3.4 0-.8.3-1.4.8-1.9-.1-.2-.4-1 .1-1.9 0 0 .7-.2 2.1.8.6-.2 1.3-.3 1.9-.3.7 0 1.3.1 1.9.3 1.5-1 2.1-.8 2.1-.8.4 1 .2 1.7.1 1.9.5.5.8 1.1.8 1.9 0 2.6-1.6 3.2-3.1 3.4.3.3.5.7.5 1.5v2.6" fill="none" class="mark-fg" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"></path></svg>
                 Repo
               </a>
 </div>
@@ -2462,7 +2662,7 @@ Live app
 </ul>
 <div class="link-row">
 <a aria-label="locado.app (sign-in required)" class="social-link web" href="https://locado.app" rel="noreferrer" target="_blank">
-<svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><path d="M6 15.5 18 6.5M8 18l10-10M5 19c2.3-3.7 2.2-7.2 7.2-12.2" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1.6"></path></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><path d="M6 15.5 18 6.5M8 18l10-10M5 19c2.3-3.7 2.2-7.2 7.2-12.2" fill="none" class="mark-fg" stroke-linecap="round" stroke-width="1.6"></path></svg>
 locado.app (sign-in required)
 </a>
 </div>
@@ -2494,7 +2694,7 @@ locado.app (sign-in required)
 <strong>Email</strong>
 <p>The fastest way to start a conversation.</p>
 <a class="social-link primary-cta" href="mailto:kaushik.kuberanathan@gmail.com?subject=Portfolio%20%2F%20Conversation">
-<svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><path d="M5 8.2h14v8.1H5z" fill="none" stroke="#172033" stroke-width="1.7"></path><path d="M5.5 8.7 12 13l6.5-4.3" fill="none" stroke="#172033" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><path d="M5 8.2h14v8.1H5z" fill="none" class="mark-fg" stroke-width="1.7"></path><path d="M5.5 8.7 12 13l6.5-4.3" fill="none" class="mark-fg" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg>
 Email
 </a>
 </div>
@@ -2502,7 +2702,7 @@ Email
 <strong>LinkedIn</strong>
 <p>Best for network introductions, recommendations, and the full career history.</p>
 <a class="social-link linkedin linkedin-cta" href="https://www.linkedin.com/in/kaushikkumarkuberanathan/" rel="noreferrer" target="_blank">
-<svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><text fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="800" x="6.7" y="17">in</text></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><text class="mark-fg-text" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="800" x="6.7" y="17">in</text></svg>
 View LinkedIn profile
 </a>
 </div>
@@ -2513,15 +2713,15 @@ View LinkedIn profile
 <p class="section-intro" style="max-width:760px;">Public repos are on GitHub. Essays are on Substack. Dugout Lineup is at dugoutlineup.com. The point of view is on Overview.</p>
 <div class="link-row">
 <a class="social-link web" href="https://dugoutlineup.com" rel="noreferrer" target="_blank">
-<svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><path d="M6 15.5 18 6.5M8 18l10-10M5 19c2.3-3.7 2.2-7.2 7.2-12.2" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1.6"></path></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><path d="M6 15.5 18 6.5M8 18l10-10M5 19c2.3-3.7 2.2-7.2 7.2-12.2" fill="none" class="mark-fg" stroke-linecap="round" stroke-width="1.6"></path></svg>
 Dugout Lineup
 </a>
 <a class="social-link github" href="https://github.com/kaushikkuberanathan" rel="noreferrer" target="_blank">
-<svg aria-hidden="true" viewBox="0 0 24 24"><circle class="mark-bg" cx="12" cy="12" r="12"></circle><path d="M8.2 18.8c0-.9 0-1.7.1-2.2-1.9.4-2.3-.8-2.3-.8-.3-.8-.8-1-.8-1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.8.9 2.3.7.1-.5.3-.9.5-1.1-1.5-.2-3.1-.8-3.1-3.4 0-.8.3-1.4.8-1.9-.1-.2-.4-1 .1-1.9 0 0 .7-.2 2.1.8.6-.2 1.3-.3 1.9-.3.7 0 1.3.1 1.9.3 1.5-1 2.1-.8 2.1-.8.4 1 .2 1.7.1 1.9.5.5.8 1.1.8 1.9 0 2.6-1.6 3.2-3.1 3.4.3.3.5.7.5 1.5v2.6" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"></path></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24"><circle class="mark-bg" cx="12" cy="12" r="12"></circle><path d="M8.2 18.8c0-.9 0-1.7.1-2.2-1.9.4-2.3-.8-2.3-.8-.3-.8-.8-1-.8-1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.8.9 2.3.7.1-.5.3-.9.5-1.1-1.5-.2-3.1-.8-3.1-3.4 0-.8.3-1.4.8-1.9-.1-.2-.4-1 .1-1.9 0 0 .7-.2 2.1.8.6-.2 1.3-.3 1.9-.3.7 0 1.3.1 1.9.3 1.5-1 2.1-.8 2.1-.8.4 1 .2 1.7.1 1.9.5.5.8 1.1.8 1.9 0 2.6-1.6 3.2-3.1 3.4.3.3.5.7.5 1.5v2.6" fill="none" class="mark-fg" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"></path></svg>
 GitHub
 </a>
 <a class="social-link web" href="https://kaushikkuberanathan.substack.com/" rel="noreferrer" target="_blank">
-<svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><path d="M7 8.5h10M7 12h10M7 15.5h6" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1.7"></path></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><path d="M7 8.5h10M7 12h10M7 15.5h6" fill="none" class="mark-fg" stroke-linecap="round" stroke-width="1.7"></path></svg>
 Substack
 </a>
 <a class="evidence-link" href="#point-of-view">Point of view and writing</a>
@@ -2715,5 +2915,48 @@ Substack
       window.addEventListener('hashchange', hydrateFromHash);
     })();
   </script>
+<script>
+    /* Theme toggle. The head script already painted data-theme.
+       This syncs the button and writes localStorage only on a click.
+       Stored values are "light" and "dark". Anything else stays light. */
+    (function () {
+      var root = document.documentElement;
+      var button = document.getElementById("theme-toggle");
+      var meta = document.querySelector('meta[name="theme-color"]');
+
+      function currentTheme() {
+        return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      }
+
+      function sync(theme) {
+        var dark = theme === "dark";
+        if (dark) root.setAttribute("data-theme", "dark");
+        else root.removeAttribute("data-theme");
+        if (button) {
+          var action = dark ? "Switch to light theme" : "Switch to dark theme";
+          button.setAttribute("aria-pressed", dark ? "true" : "false");
+          button.setAttribute("aria-label", action);
+          button.setAttribute("title", action);
+        }
+        if (meta) {
+          var color = getComputedStyle(root).getPropertyValue("--theme-color").trim();
+          if (color) meta.setAttribute("content", color);
+        }
+      }
+
+      sync(currentTheme());
+
+      if (!button) return;
+      button.addEventListener("click", function () {
+        var next = currentTheme() === "dark" ? "light" : "dark";
+        sync(next);
+        try {
+          localStorage.setItem("theme", next);
+        } catch (err) {
+          /* Storage can throw in private mode. The choice still applies. */
+        }
+      });
+    })();
+</script>
 </body>
 </html>
