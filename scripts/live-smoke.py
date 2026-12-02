@@ -103,6 +103,11 @@ def wait_for_live_deployment() -> dict:
                     'id="tab-overview"' in site_html,
                     'class="confidential-figure"' in site_html,
                     'role="img"' in site_html,
+                    'name="theme-color"' in site_html,
+                    'id="theme-toggle"' in site_html,
+                    'aria-label="Switch to dark theme"' in site_html,
+                    'localStorage.getItem("theme")' in site_html,
+                    'setAttribute("data-theme", "dark")' in site_html,
                 ]
             )
             if deployed:
@@ -143,6 +148,119 @@ def make_driver(width: int, height: int) -> webdriver.Chrome:
     return driver
 
 
+def assert_theme_toggle(driver: webdriver.Chrome) -> None:
+    """The toggle, the blocking head script, and the theme-color meta."""
+    state = driver.execute_script(
+        r"""
+        const button = document.getElementById('theme-toggle');
+        const meta = document.querySelector('meta[name="theme-color"]');
+        const scripts = [...document.scripts].map((node) => node.textContent || '').join('\n');
+        const rect = button ? button.getBoundingClientRect() : { width: 0, height: 0 };
+        const root = document.documentElement;
+        let stored = null;
+        try { stored = localStorage.getItem('theme'); } catch (error) { stored = 'blocked'; }
+        return {
+          present: !!button,
+          label: button ? (button.getAttribute('aria-label') || '') : '',
+          pressed: button ? button.getAttribute('aria-pressed') : null,
+          title: button ? (button.getAttribute('title') || '') : '',
+          width: rect.width,
+          height: rect.height,
+          themeColor: meta ? (meta.getAttribute('content') || '') : '',
+          hasHeadScript: scripts.includes('localStorage.getItem("theme")') && scripts.includes('data-theme'),
+          dataTheme: root.getAttribute('data-theme'),
+          stored,
+          overflow: Math.max(0, root.scrollWidth - root.clientWidth),
+        };
+        """
+    )
+
+    failures: list[str] = []
+    if not state["present"]:
+        failures.append("theme toggle button is missing")
+    if "theme" not in state["label"].lower():
+        failures.append(f"theme toggle aria-label missing: {state['label']!r}")
+    if state["width"] < 44 or state["height"] < 44:
+        failures.append(f"theme toggle target is {state['width']:.0f}x{state['height']:.0f}, need at least 44x44")
+    if not state["title"]:
+        failures.append("theme toggle is missing its title")
+    if not state["hasHeadScript"]:
+        failures.append("head theme script is missing")
+    if not state["themeColor"]:
+        failures.append("theme-color meta is missing")
+    if state["overflow"] > 1:
+        failures.append(f"theme check saw overflow of {state['overflow']}px before toggling")
+
+    if failures:
+        raise AssertionError("; ".join(failures))
+
+    driver.execute_script("document.getElementById('theme-toggle').click()")
+    dark = driver.execute_script(
+        r"""
+        const button = document.getElementById('theme-toggle');
+        const meta = document.querySelector('meta[name="theme-color"]');
+        const root = document.documentElement;
+        let stored = null;
+        try { stored = localStorage.getItem('theme'); } catch (error) { stored = 'blocked'; }
+        let focusVisible = false;
+        try {
+          button.focus({ focusVisible: true });
+          const style = getComputedStyle(button);
+          focusVisible = style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) >= 2;
+        } catch (error) {
+          focusVisible = false;
+        }
+        return {
+          label: button.getAttribute('aria-label') || '',
+          pressed: button.getAttribute('aria-pressed'),
+          themeColor: (meta && meta.getAttribute('content')) || '',
+          dataTheme: root.getAttribute('data-theme'),
+          stored,
+          overflow: Math.max(0, root.scrollWidth - root.clientWidth),
+          focusVisible,
+        };
+        """
+    )
+    if dark["dataTheme"] != "dark" or dark["pressed"] != "true":
+        failures.append(f"dark theme did not apply: data-theme={dark['dataTheme']!r} aria-pressed={dark['pressed']!r}")
+    if "light" not in dark["label"].lower():
+        failures.append(f"dark toggle aria-label should name the switch to light: {dark['label']!r}")
+    if dark["themeColor"].lower() != "#10151e":
+        failures.append(f"dark theme-color is {dark['themeColor']!r}")
+    if dark["stored"] != "dark":
+        failures.append(f"localStorage theme is {dark['stored']!r}")
+    if dark["overflow"] > 1:
+        failures.append(f"dark theme overflows by {dark['overflow']}px")
+    if not dark["focusVisible"]:
+        failures.append("theme toggle has no visible focus ring")
+
+    driver.execute_script("document.getElementById('theme-toggle').click()")
+    light = driver.execute_script(
+        r"""
+        const button = document.getElementById('theme-toggle');
+        const meta = document.querySelector('meta[name="theme-color"]');
+        return {
+          label: button.getAttribute('aria-label') || '',
+          pressed: button.getAttribute('aria-pressed'),
+          themeColor: (meta && meta.getAttribute('content')) || '',
+          dataTheme: document.documentElement.getAttribute('data-theme'),
+          stored: localStorage.getItem('theme'),
+        };
+        """
+    )
+    if light["dataTheme"] is not None or light["pressed"] != "false":
+        failures.append(f"light theme did not restore: data-theme={light['dataTheme']!r} aria-pressed={light['pressed']!r}")
+    if "dark" not in light["label"].lower():
+        failures.append(f"light toggle aria-label should name the switch to dark: {light['label']!r}")
+    if light["themeColor"].lower() != "#172033":
+        failures.append(f"light theme-color is {light['themeColor']!r}")
+    if light["stored"] != "light":
+        failures.append(f"localStorage theme after returning to light is {light['stored']!r}")
+
+    if failures:
+        raise AssertionError("; ".join(failures))
+
+
 def smoke_viewport(width: int, height: int) -> ViewportResult:
     driver = make_driver(width, height)
     try:
@@ -176,6 +294,8 @@ def smoke_viewport(width: int, height: int) -> ViewportResult:
             };
             """
         )
+
+        assert_theme_toggle(driver)
 
         console_errors = [
             entry.get("message", "")
