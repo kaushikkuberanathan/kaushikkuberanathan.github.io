@@ -72,6 +72,13 @@ The password gate, `assets/confidential-projects.json`, and the "Request a deepe
 
 ## Deployment validation
 
+All coding agents follow [AGENTS.md](AGENTS.md) and the shared
+[CI cost controls](docs/ops/CI_COST_CONTROLS.md): batch related changes, validate
+locally, keep draft browser work deferred, and run the applicable browser
+checks on the ready candidate. Cheap governance and event-contract checks stay
+active on drafts. Manual browser runs are intentional; main/deployed smoke
+completion is preserved. Axe reports have seven-day retention.
+
 The smoke workflow uses the same browser assertions in two modes:
 
 1. Pull requests start a local static server and validate the proposed branch at desktop and 390px mobile widths.

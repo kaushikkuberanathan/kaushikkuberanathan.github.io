@@ -3,6 +3,7 @@ name: Portfolio accessibility
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'index.html'
       - 'assets/**'
@@ -14,12 +15,14 @@ permissions:
   contents: read
 
 concurrency:
-  group: portfolio-a11y-${{ github.ref }}
-  cancel-in-progress: true
+  # Only PR updates supersede each other; manual runs keep their own group.
+  group: portfolio-a11y-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   a11y:
     name: Accessibility (serious/critical)
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     timeout-minutes: 12
 
@@ -65,3 +68,4 @@ jobs:
           name: a11y-report
           path: a11y-report.json
           if-no-files-found: warn
+          retention-days: 7

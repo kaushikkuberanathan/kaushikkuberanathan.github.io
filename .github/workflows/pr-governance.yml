@@ -6,13 +6,27 @@ name: PR governance (portfolio-light inline)
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, edited]
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-governance-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   pr-body:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     if: github.event_name == 'pull_request' || github.event_name == 'pull_request_target'
     steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check CI event and policy contracts (including drafts)
+        run: python3 -m unittest discover -s scripts -p 'test_ci_cost_controls.py'
+
       - name: Check PR body required sections
         uses: actions/github-script@v7
         with:
