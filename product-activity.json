@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T00:07:39.516Z",
+  "generatedAt": "2026-12-08T00:33:38.947Z",
   "repository": "kaushikkuberanathan/lineup_generator + kaushikkuberanathan/kaushikkuberanathan.github.io + kaushikkuberanathan/HomeAtlas",
   "repositories": [
     "kaushikkuberanathan/lineup_generator",
@@ -167,10 +167,10 @@
       "key": "2026-10",
       "label": "Oct 2026",
       "mergedPullRequests": 517,
-      "productImprovements": 57,
+      "productImprovements": 56,
       "productionReleases": 26,
-      "qualityImprovements": 979,
-      "developmentCommits": 1036,
+      "qualityImprovements": 913,
+      "developmentCommits": 969,
       "otherPullRequests": 491,
       "releaseNotes": [
         {
@@ -213,8 +213,8 @@
       "mergedPullRequests": 259,
       "productImprovements": 80,
       "productionReleases": 21,
-      "qualityImprovements": 915,
-      "developmentCommits": 995,
+      "qualityImprovements": 917,
+      "developmentCommits": 997,
       "otherPullRequests": 238,
       "releaseNotes": [
         {
@@ -254,50 +254,114 @@
     {
       "key": "2026-12",
       "label": "Dec 2026",
-      "mergedPullRequests": 0,
-      "productImprovements": 0,
-      "productionReleases": 0,
-      "qualityImprovements": 0,
-      "developmentCommits": 0,
-      "otherPullRequests": 0,
-      "releaseNotes": [],
-      "highlights": []
+      "mergedPullRequests": 60,
+      "productImprovements": 10,
+      "productionReleases": 10,
+      "qualityImprovements": 184,
+      "developmentCommits": 194,
+      "otherPullRequests": 50,
+      "releaseNotes": [
+        {
+          "number": 87,
+          "title": "ci: finish portfolio draft gating and shared agent policy",
+          "url": "https://github.com/kaushikkuberanathan/kaushikkuberanathan.github.io/pull/87"
+        },
+        {
+          "number": 523,
+          "title": "Release: develop → main 2026-12-06 (#521, #522, #520) — no flags, no migrations",
+          "url": "https://github.com/kaushikkuberanathan/Locado/pull/523"
+        },
+        {
+          "number": 3431,
+          "title": "Release 2026.12.2: promote develop → main",
+          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3431"
+        }
+      ],
+      "highlights": [
+        {
+          "number": 87,
+          "title": "ci: finish portfolio draft gating and shared agent policy",
+          "url": "https://github.com/kaushikkuberanathan/kaushikkuberanathan.github.io/pull/87"
+        },
+        {
+          "number": 523,
+          "title": "Release: develop → main 2026-12-06 (#521, #522, #520) — no flags, no migrations",
+          "url": "https://github.com/kaushikkuberanathan/Locado/pull/523"
+        },
+        {
+          "number": 3431,
+          "title": "Release 2026.12.2: promote develop → main",
+          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3431"
+        }
+      ]
     }
   ],
   "totals": {
-    "mergedPullRequests": 1836,
-    "productImprovements": 236,
-    "productionReleases": 127,
-    "qualityImprovements": 2196,
-    "developmentCommits": 2432
+    "mergedPullRequests": 1896,
+    "productImprovements": 245,
+    "productionReleases": 137,
+    "qualityImprovements": 2316,
+    "developmentCommits": 2561
   },
   "currentMonth": {
     "key": "2026-12",
     "label": "Dec 2026",
-    "mergedPullRequests": 0,
-    "productImprovements": 0,
-    "productionReleases": 0,
-    "qualityImprovements": 0,
-    "developmentCommits": 0,
-    "otherPullRequests": 0,
-    "releaseNotes": [],
-    "highlights": []
+    "mergedPullRequests": 60,
+    "productImprovements": 10,
+    "productionReleases": 10,
+    "qualityImprovements": 184,
+    "developmentCommits": 194,
+    "otherPullRequests": 50,
+    "releaseNotes": [
+      {
+        "number": 87,
+        "title": "ci: finish portfolio draft gating and shared agent policy",
+        "url": "https://github.com/kaushikkuberanathan/kaushikkuberanathan.github.io/pull/87"
+      },
+      {
+        "number": 523,
+        "title": "Release: develop → main 2026-12-06 (#521, #522, #520) — no flags, no migrations",
+        "url": "https://github.com/kaushikkuberanathan/Locado/pull/523"
+      },
+      {
+        "number": 3431,
+        "title": "Release 2026.12.2: promote develop → main",
+        "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3431"
+      }
+    ],
+    "highlights": [
+      {
+        "number": 87,
+        "title": "ci: finish portfolio draft gating and shared agent policy",
+        "url": "https://github.com/kaushikkuberanathan/kaushikkuberanathan.github.io/pull/87"
+      },
+      {
+        "number": 523,
+        "title": "Release: develop → main 2026-12-06 (#521, #522, #520) — no flags, no migrations",
+        "url": "https://github.com/kaushikkuberanathan/Locado/pull/523"
+      },
+      {
+        "number": 3431,
+        "title": "Release 2026.12.2: promote develop → main",
+        "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3431"
+      }
+    ]
   },
   "latestReleaseNotes": [
     {
-      "number": 3358,
-      "title": "Release 2026.11.13: Home buttons work right after signing in (#3347)",
-      "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3358"
+      "number": 87,
+      "title": "ci: finish portfolio draft gating and shared agent policy",
+      "url": "https://github.com/kaushikkuberanathan/kaushikkuberanathan.github.io/pull/87"
     },
     {
-      "number": 3354,
-      "title": "Release 2026.11.12 — verified game-day UX and QA remediation",
-      "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3354"
+      "number": 523,
+      "title": "Release: develop → main 2026-12-06 (#521, #522, #520) — no flags, no migrations",
+      "url": "https://github.com/kaushikkuberanathan/Locado/pull/523"
     },
     {
-      "number": 3343,
-      "title": "Release 2026.11.11: schedule delete undo, sign-in wording, and release prep",
-      "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3343"
+      "number": 3431,
+      "title": "Release 2026.12.2: promote develop → main",
+      "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3431"
     }
   ]
 }
