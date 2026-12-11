@@ -752,6 +752,8 @@
 
     .callout-title { font-weight: 850; margin-bottom: 4px; }
     .callout-text { color: var(--muted); font-size: 14px; margin: 0; }
+    .callout-text + .callout-text { margin-top: 8px; }
+    .callout .achievement-list { margin-top: 10px; }
 
     .evidence-link {
       display: inline-flex;
@@ -1268,6 +1270,11 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       margin-bottom: 8px;
+    }
+
+    .experience-highlight-lead {
+      margin: 0 0 10px;
+      font-size: 14px;
     }
 
     .achievement-list {
@@ -1802,6 +1809,7 @@ LinkedIn
 <article class="callout purple">
 <div class="callout-title">AI in my own product work</div>
 <p class="callout-text">I use AI in my own product work for research synthesis, requirements, and drafting. By my own estimate, it cuts research and documentation prep time by about 60%. It is a personal working practice. I keep a clear line between what is confirmed and what is inference.</p>
+<p class="callout-text">Read first, draft second, write only with approval. Planning, status, and meeting notes draw on different sources and permissions, so I set clear rules for each: planning is read-only, updates stay drafts until I approve, and notes are written only by their owner.</p>
 <div class="link-row"><a class="evidence-link" href="#impact-ai-workflows">View the workflow story</a></div>
 </article>
 </div>
@@ -2019,9 +2027,22 @@ LinkedIn
 </div>
 </div>
 </article>
-<article class="callout purple" id="impact-cb-app"><div class="callout-title">Cox Business App — laid the foundation for an enterprise-grade business platform.</div><p class="callout-text">Defined RBAC and enhanced analytics. Role-aware deep links and the push notification architecture were designed, not built. Native call-forwarding management was designed; the live path is a link-out bridge. The direction is a self-service platform for SMB and multi-location customers.</p></article>
-<article class="callout amber" id="impact-charter-transition"><div class="callout-title">Spectrum — product leadership across customer experience and platform boundaries.</div><p class="callout-text">Product leadership across customer experience, platform boundaries, identity, digital self-service, and analytics. The focus is continuity, identity and authentication hand-offs, notification parity, and regulatory disclosure alignment, protecting customer continuity and avoiding duplicated capability. This work is ongoing.</p></article>
-<article class="callout purple" id="impact-ai-workflows"><div class="callout-title">Personal practice — AI in my own product work.</div><p class="callout-text">I use AI in my own product work for research synthesis, requirements, and drafting. By my own estimate, it cuts research and documentation prep time by about 60%. It is a personal working practice. I keep a clear line between what is confirmed and what is inference.</p></article>
+<article class="callout purple" id="impact-cb-app"><div class="callout-title">Cox Business App — laid the foundation for an enterprise-grade business platform.</div><p class="callout-text">Defined RBAC and enhanced analytics. Home, Billing, and Support deep-link entry points shipped in September 2026. The push notification architecture was designed, not built. Business owners can forward a colleague's line from the app without calling support. The native call-forwarding flow went live in April 2026 and later gained a step-up identity check. The direction is a self-service platform for SMB and multi-location customers.</p></article>
+<article class="callout amber" id="impact-charter-transition">
+<div class="callout-title">Spectrum (Charter Communications)</div>
+<p class="callout-text">Keeping customers oriented through a company combination. When two apps and two portals become one experience, the risk isn't the launch. It's the customer who taps Billing and lands on a generic home page.</p>
+<ul class="achievement-list">
+<li>Customers land on the task they already chose.</li>
+<li>Extra identity checks follow the sensitive action, including deep links, while routine tasks stay one tap.</li>
+<li>Retire what should go, and keep the alerts people still rely on.</li>
+<li>One shared record of what's decided, who decides, and what's open.</li>
+</ul>
+</article>
+<article class="callout purple" id="impact-ai-workflows">
+<div class="callout-title">Personal practice — AI in my own product work.</div>
+<p class="callout-text">I use AI in my own product work for research synthesis, requirements, and drafting. By my own estimate, it cuts research and documentation prep time by about 60%. It is a personal working practice. I keep a clear line between what is confirmed and what is inference.</p>
+<p class="callout-text">Read first, draft second, write only with approval. Planning, status, and meeting notes draw on different sources and permissions, so I set clear rules for each: planning is read-only, updates stay drafts until I approve, and notes are written only by their owner.</p>
+</article>
 <article class="callout amber" id="impact-manheim"><div class="callout-title">Manheim — delivery lead on a ~$100M omnichannel auction transformation.</div><p class="callout-text">Served as a delivery and product lead within Manheim's “Gavel to Gate” program — part of a publicly reported <a href="https://www.autonews.com/article/20140825/RETAIL/308259993/manheim-enters-high-tech-lane/" rel="noreferrer" target="_blank" style="color:var(--accent);font-weight:750;">~$100M, multi-year modernization</a> — helping move a physical auction business toward an integrated physical-digital marketplace across <code>75+</code> locations, with reusable QA governance and release-readiness frameworks.</p></article>
 </div>
 </section>
@@ -2048,7 +2069,7 @@ LinkedIn
 <div class="experience-kicker">Current role</div>
 <h3 class="experience-title">Lead Product Manager, Customer Experience</h3>
 <a class="experience-company" href="https://www.linkedin.com/in/kaushikkumarkuberanathan/details/experience/" rel="noreferrer" target="_blank">Spectrum (Charter Communications)</a>
-<div class="experience-meta">2026–Present · Atlanta, GA · Joined through the Cox–Charter combination</div>
+<div class="experience-meta">2026–Present · Atlanta, GA · Joined through the August 2026 Cox–Charter combination</div>
 </div>
 <img alt="Charter Communications logo" class="experience-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" src="icons/charter-communications-logo.png"/>
 <div aria-hidden="true" class="experience-logo-fallback" style="display:none;">C</div>
@@ -2056,11 +2077,12 @@ LinkedIn
 <div class="experience-pills"><span class="pill green">Current</span><span class="pill amber">Enterprise integration</span><span class="pill purple">Platform continuity</span></div>
 <div class="experience-highlight">
 <div class="experience-highlight-title">Current focus areas</div>
+<p class="experience-highlight-lead">Keeping customers oriented through a company combination. When two apps and two portals become one experience, the risk isn't the launch. It's the customer who taps Billing and lands on a generic home page.</p>
 <ul class="achievement-list">
-<li>For step-up verification, phase 1, launched in November 2026, uses intent-based rules so the check accounts for most organic traffic, and leaves the more intrusive intercept for later. That protected first-channel success.</li>
-<li>Protecting continuity across digital self-service, the business app, and commerce experiences.</li>
-<li>Coordinating platform boundary and ownership decisions for identity, permissions, and analytics so capability is not duplicated.</li>
-<li>Continuing regulated-commerce and self-service leadership on eligibility, routing, and the Broadband Facts Label.</li>
+<li>Customers land on the task they already chose.</li>
+<li>Extra identity checks follow the sensitive action, including deep links, while routine tasks stay one tap.</li>
+<li>Retire what should go, and keep the alerts people still rely on.</li>
+<li>One shared record of what's decided, who decides, and what's open.</li>
 </ul>
 </div>
 <details class="experience-initiatives">
@@ -2109,7 +2131,7 @@ LinkedIn
 <ul class="achievement-list">
 <li>Turned the Cox App into a native commerce engine — config-driven in-app add-on purchase replacing SSO link-outs — alongside +32% YoY app eCommerce revenue (2023–2025) and 4× order volume since the app-native launch.</li>
 <li>Built reusable trust-critical commerce patterns across pricing, disclosures, consent, order confirmation, DPP visibility, FCC Broadband Facts Labels, and Click-to-Cancel.</li>
-<li>Elevated the Cox Business App toward an enterprise self-service platform through RBAC and analytics. Contextual deep links and push modernization were designed, not built. Native call-forwarding management was designed; the live path is a link-out bridge.</li>
+<li>Elevated the Cox Business App toward an enterprise self-service platform through RBAC and analytics. Home, Billing, and Support deep-link entry points shipped in September 2026. Push modernization was designed, not built. Business owners can forward a colleague's line from the app without calling support. The native call-forwarding flow went live in April 2026 and later gained a step-up identity check.</li>
 <li>Sat on Digital Product hiring panels and mentored new team members.</li>
 <li>Recognized with the 2024 Winners Circle Award for digital revenue contribution and customer experience leadership.</li>
 </ul>
@@ -2192,8 +2214,8 @@ LinkedIn
 <ul class="initiative-list">
 <li><div class="initiative-item-name">Role-Based Access Control (RBAC 2.0) – Cox Business App</div><div class="initiative-item-impact">Reduced access-related Care calls by 25% and increased digital task completion rates by 40%.</div></li>
 <li><div class="initiative-item-name">Enhanced Analytics &amp; Insights Framework – Cox Business App</div><div class="initiative-item-impact">Improved event data accuracy by 90%, enabling executive-level visibility into digital self-service performance.</div></li>
-<li><div class="initiative-item-name">Deep Link Framework</div><div class="initiative-item-impact">Designed, not built.</div></li>
-<li><div class="initiative-item-name">Call Forwarding</div><div class="initiative-item-impact">A link-out bridge is live. Native management was designed, not built.</div></li>
+<li><div class="initiative-item-name">Deep Link Framework</div><div class="initiative-item-impact">Home, Billing, and Support entry points shipped in September 2026.</div></li>
+<li><div class="initiative-item-name">Call Forwarding</div><div class="initiative-item-impact">Business owners can forward a colleague's line from the app without calling support. The native flow went live in April 2026 and later gained a step-up identity check.</div></li>
 </ul>
 </div>
 <div class="initiative-theme-group theme-purple">
@@ -2606,10 +2628,7 @@ Live app
 <img alt="Dugout Lineup logo" class="project-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" src="icons/dugout-lineup-logo.png"/>
                 <div aria-hidden="true" class="project-logo-fallback green" style="display:none;">DL</div>
 </div>
-<p class="project-copy">Coaches lose game day to paper lineups and position rotations. Dugout Lineup plans youth baseball and softball lineups, rotates players by inning, and shares a view-only game plan with parents and scorekeepers. Live at dugoutlineup.com.</p>
-<ul class="mini-list">
-<li>Live app for game-day lineups, inning-by-inning rotations, and a view-only game plan.</li>
-</ul>
+<p class="project-copy">Built for the dugout: weak signal, a phone that falls asleep, two minutes before first pitch. Recent releases (42 tagged since September): edits made offline sync later, 'Saved' appears only once it really saved, you can undo a deleted game, and you can mark a player out for just one game.</p>
 <div class="link-row">
 <a aria-label="Dugout Lineup live app" class="social-link web" href="https://dugoutlineup.com" rel="noreferrer" target="_blank">
 <svg aria-hidden="true" viewBox="0 0 24 24"><rect class="mark-bg" height="24" rx="5" width="24"></rect><path d="M6 15.5 18 6.5M8 18l10-10M5 19c2.3-3.7 2.2-7.2 7.2-12.2" fill="none" class="mark-fg" stroke-linecap="round" stroke-width="1.6"></path></svg>
@@ -2654,7 +2673,7 @@ Live app
 <img alt="Locado logo" class="project-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" src="icons/locado-logo.svg" style="padding:9px;"/>
                 <div aria-hidden="true" class="project-logo-fallback blue" style="display:none;">LC</div>
 </div>
-<p class="project-copy">Households lose track of what they own and where it lives. Locado maps what you own to where it is stored.</p>
+<p class="project-copy">Households lose track of what they own and where it lives. Locado maps what you own to where it is stored. Quick add by room, plus flags for duplicates, items running low, and items that need a check.</p>
 <ul class="mini-list">
 <li>Four roles are in the product: owner, admin, member, and viewer. Invites go out as a link or a QR code.</li>
 <li>Receipts and warranties can be attached to an item.</li>
