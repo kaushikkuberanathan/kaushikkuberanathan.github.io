@@ -341,6 +341,7 @@ def smoke_viewport(width: int, height: int) -> ViewportResult:
 
 def main() -> int:
     endpoint_result = wait_for_live_deployment()
+    narrow_mobile = smoke_viewport(320, 1400)
     mobile = smoke_viewport(390, 1400)
     desktop = smoke_viewport(1280, 900)
 
@@ -348,6 +349,7 @@ def main() -> int:
         json.dumps(
             {
                 "endpoints": endpoint_result,
+                "narrowMobile": asdict(narrow_mobile),
                 "mobile": asdict(mobile),
                 "desktop": asdict(desktop),
             },
