@@ -13,3 +13,8 @@ Preserve the public-safe inline governance adapters, confidential-figure rules,
 and manual screen-reader release check. Work on `activity-data` is separate
 from portfolio copy changes. Follow the existing owner/release approval process;
 this policy grants no merge, deployment, or spending authorization.
+
+Shared skills `ux-proposal-brief` and `ux-proposal-compare` live in private
+`kaushikkuberanathan/product-ops` (v0.5.0) at `skills/ux-proposal-brief/SKILL.md`
+and `skills/ux-proposal-compare/SKILL.md`. An agent who cannot open product-ops
+should ask K for the skill file. Do not copy those skills into this repository.
