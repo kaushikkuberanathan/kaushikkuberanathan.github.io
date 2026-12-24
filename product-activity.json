@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T00:33:38.947Z",
+  "generatedAt": "2026-12-24T05:33:23.428Z",
   "repository": "kaushikkuberanathan/lineup_generator + kaushikkuberanathan/kaushikkuberanathan.github.io + kaushikkuberanathan/HomeAtlas",
   "repositories": [
     "kaushikkuberanathan/lineup_generator",
@@ -167,10 +167,10 @@
       "key": "2026-10",
       "label": "Oct 2026",
       "mergedPullRequests": 517,
-      "productImprovements": 56,
+      "productImprovements": 27,
       "productionReleases": 26,
-      "qualityImprovements": 913,
-      "developmentCommits": 969,
+      "qualityImprovements": 582,
+      "developmentCommits": 609,
       "otherPullRequests": 491,
       "releaseNotes": [
         {
@@ -254,114 +254,114 @@
     {
       "key": "2026-12",
       "label": "Dec 2026",
-      "mergedPullRequests": 60,
-      "productImprovements": 10,
-      "productionReleases": 10,
-      "qualityImprovements": 184,
-      "developmentCommits": 194,
-      "otherPullRequests": 50,
+      "mergedPullRequests": 257,
+      "productImprovements": 43,
+      "productionReleases": 34,
+      "qualityImprovements": 830,
+      "developmentCommits": 873,
+      "otherPullRequests": 223,
       "releaseNotes": [
         {
-          "number": 87,
-          "title": "ci: finish portfolio draft gating and shared agent policy",
-          "url": "https://github.com/kaushikkuberanathan/kaushikkuberanathan.github.io/pull/87"
+          "number": 637,
+          "title": "docs: point agents at the shared UX proposal skills",
+          "url": "https://github.com/kaushikkuberanathan/Locado/pull/637"
         },
         {
-          "number": 523,
-          "title": "Release: develop → main 2026-12-06 (#521, #522, #520) — no flags, no migrations",
-          "url": "https://github.com/kaushikkuberanathan/Locado/pull/523"
+          "number": 95,
+          "title": "Point agents at the private product-ops UX skills",
+          "url": "https://github.com/kaushikkuberanathan/kaushikkuberanathan.github.io/pull/95"
         },
         {
-          "number": 3431,
-          "title": "Release 2026.12.2: promote develop → main",
-          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3431"
+          "number": 631,
+          "title": "Release v0.1.13: promote develop to main (landing page dark-launched, auth/invite polish, archived-items spot/bin delete)",
+          "url": "https://github.com/kaushikkuberanathan/Locado/pull/631"
         }
       ],
       "highlights": [
         {
-          "number": 87,
-          "title": "ci: finish portfolio draft gating and shared agent policy",
-          "url": "https://github.com/kaushikkuberanathan/kaushikkuberanathan.github.io/pull/87"
+          "number": 637,
+          "title": "docs: point agents at the shared UX proposal skills",
+          "url": "https://github.com/kaushikkuberanathan/Locado/pull/637"
         },
         {
-          "number": 523,
-          "title": "Release: develop → main 2026-12-06 (#521, #522, #520) — no flags, no migrations",
-          "url": "https://github.com/kaushikkuberanathan/Locado/pull/523"
+          "number": 95,
+          "title": "Point agents at the private product-ops UX skills",
+          "url": "https://github.com/kaushikkuberanathan/kaushikkuberanathan.github.io/pull/95"
         },
         {
-          "number": 3431,
-          "title": "Release 2026.12.2: promote develop → main",
-          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3431"
+          "number": 631,
+          "title": "Release v0.1.13: promote develop to main (landing page dark-launched, auth/invite polish, archived-items spot/bin delete)",
+          "url": "https://github.com/kaushikkuberanathan/Locado/pull/631"
         }
       ]
     }
   ],
   "totals": {
-    "mergedPullRequests": 1896,
-    "productImprovements": 245,
-    "productionReleases": 137,
-    "qualityImprovements": 2316,
-    "developmentCommits": 2561
+    "mergedPullRequests": 2093,
+    "productImprovements": 249,
+    "productionReleases": 161,
+    "qualityImprovements": 2631,
+    "developmentCommits": 2880
   },
   "currentMonth": {
     "key": "2026-12",
     "label": "Dec 2026",
-    "mergedPullRequests": 60,
-    "productImprovements": 10,
-    "productionReleases": 10,
-    "qualityImprovements": 184,
-    "developmentCommits": 194,
-    "otherPullRequests": 50,
+    "mergedPullRequests": 257,
+    "productImprovements": 43,
+    "productionReleases": 34,
+    "qualityImprovements": 830,
+    "developmentCommits": 873,
+    "otherPullRequests": 223,
     "releaseNotes": [
       {
-        "number": 87,
-        "title": "ci: finish portfolio draft gating and shared agent policy",
-        "url": "https://github.com/kaushikkuberanathan/kaushikkuberanathan.github.io/pull/87"
+        "number": 637,
+        "title": "docs: point agents at the shared UX proposal skills",
+        "url": "https://github.com/kaushikkuberanathan/Locado/pull/637"
       },
       {
-        "number": 523,
-        "title": "Release: develop → main 2026-12-06 (#521, #522, #520) — no flags, no migrations",
-        "url": "https://github.com/kaushikkuberanathan/Locado/pull/523"
+        "number": 95,
+        "title": "Point agents at the private product-ops UX skills",
+        "url": "https://github.com/kaushikkuberanathan/kaushikkuberanathan.github.io/pull/95"
       },
       {
-        "number": 3431,
-        "title": "Release 2026.12.2: promote develop → main",
-        "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3431"
+        "number": 631,
+        "title": "Release v0.1.13: promote develop to main (landing page dark-launched, auth/invite polish, archived-items spot/bin delete)",
+        "url": "https://github.com/kaushikkuberanathan/Locado/pull/631"
       }
     ],
     "highlights": [
       {
-        "number": 87,
-        "title": "ci: finish portfolio draft gating and shared agent policy",
-        "url": "https://github.com/kaushikkuberanathan/kaushikkuberanathan.github.io/pull/87"
+        "number": 637,
+        "title": "docs: point agents at the shared UX proposal skills",
+        "url": "https://github.com/kaushikkuberanathan/Locado/pull/637"
       },
       {
-        "number": 523,
-        "title": "Release: develop → main 2026-12-06 (#521, #522, #520) — no flags, no migrations",
-        "url": "https://github.com/kaushikkuberanathan/Locado/pull/523"
+        "number": 95,
+        "title": "Point agents at the private product-ops UX skills",
+        "url": "https://github.com/kaushikkuberanathan/kaushikkuberanathan.github.io/pull/95"
       },
       {
-        "number": 3431,
-        "title": "Release 2026.12.2: promote develop → main",
-        "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3431"
+        "number": 631,
+        "title": "Release v0.1.13: promote develop to main (landing page dark-launched, auth/invite polish, archived-items spot/bin delete)",
+        "url": "https://github.com/kaushikkuberanathan/Locado/pull/631"
       }
     ]
   },
   "latestReleaseNotes": [
     {
-      "number": 87,
-      "title": "ci: finish portfolio draft gating and shared agent policy",
-      "url": "https://github.com/kaushikkuberanathan/kaushikkuberanathan.github.io/pull/87"
+      "number": 637,
+      "title": "docs: point agents at the shared UX proposal skills",
+      "url": "https://github.com/kaushikkuberanathan/Locado/pull/637"
     },
     {
-      "number": 523,
-      "title": "Release: develop → main 2026-12-06 (#521, #522, #520) — no flags, no migrations",
-      "url": "https://github.com/kaushikkuberanathan/Locado/pull/523"
+      "number": 95,
+      "title": "Point agents at the private product-ops UX skills",
+      "url": "https://github.com/kaushikkuberanathan/kaushikkuberanathan.github.io/pull/95"
     },
     {
-      "number": 3431,
-      "title": "Release 2026.12.2: promote develop → main",
-      "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3431"
+      "number": 631,
+      "title": "Release v0.1.13: promote develop to main (landing page dark-launched, auth/invite polish, archived-items spot/bin delete)",
+      "url": "https://github.com/kaushikkuberanathan/Locado/pull/631"
     }
   ]
 }
