@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T16:43:59.879Z",
+  "generatedAt": "2026-12-28T11:21:51.673Z",
   "repository": "kaushikkuberanathan/lineup_generator + kaushikkuberanathan/kaushikkuberanathan.github.io + kaushikkuberanathan/HomeAtlas",
   "repositories": [
     "kaushikkuberanathan/lineup_generator",
@@ -169,8 +169,8 @@
       "mergedPullRequests": 517,
       "productImprovements": 27,
       "productionReleases": 26,
-      "qualityImprovements": 552,
-      "developmentCommits": 579,
+      "qualityImprovements": 516,
+      "developmentCommits": 543,
       "otherPullRequests": 491,
       "releaseNotes": [
         {
@@ -254,114 +254,114 @@
     {
       "key": "2026-12",
       "label": "Dec 2026",
-      "mergedPullRequests": 265,
-      "productImprovements": 43,
-      "productionReleases": 35,
-      "qualityImprovements": 866,
-      "developmentCommits": 909,
-      "otherPullRequests": 230,
+      "mergedPullRequests": 285,
+      "productImprovements": 46,
+      "productionReleases": 39,
+      "qualityImprovements": 923,
+      "developmentCommits": 969,
+      "otherPullRequests": 246,
       "releaseNotes": [
         {
-          "number": 3749,
-          "title": "Release 2026.12.9",
-          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3749"
+          "number": 3783,
+          "title": "Release 2026.12.12",
+          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3783"
         },
         {
-          "number": 637,
-          "title": "docs: point agents at the shared UX proposal skills",
-          "url": "https://github.com/kaushikkuberanathan/Locado/pull/637"
+          "number": 642,
+          "title": "Release v0.1.14: promote develop to main (Locado Simplification, switched off)",
+          "url": "https://github.com/kaushikkuberanathan/Locado/pull/642"
         },
         {
-          "number": 95,
-          "title": "Point agents at the private product-ops UX skills",
-          "url": "https://github.com/kaushikkuberanathan/kaushikkuberanathan.github.io/pull/95"
+          "number": 3771,
+          "title": "Release 2026.12.11",
+          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3771"
         }
       ],
       "highlights": [
         {
-          "number": 3749,
-          "title": "Release 2026.12.9",
-          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3749"
+          "number": 3783,
+          "title": "Release 2026.12.12",
+          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3783"
         },
         {
-          "number": 637,
-          "title": "docs: point agents at the shared UX proposal skills",
-          "url": "https://github.com/kaushikkuberanathan/Locado/pull/637"
+          "number": 642,
+          "title": "Release v0.1.14: promote develop to main (Locado Simplification, switched off)",
+          "url": "https://github.com/kaushikkuberanathan/Locado/pull/642"
         },
         {
-          "number": 95,
-          "title": "Point agents at the private product-ops UX skills",
-          "url": "https://github.com/kaushikkuberanathan/kaushikkuberanathan.github.io/pull/95"
+          "number": 3771,
+          "title": "Release 2026.12.11",
+          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3771"
         }
       ]
     }
   ],
   "totals": {
-    "mergedPullRequests": 2101,
-    "productImprovements": 249,
-    "productionReleases": 162,
-    "qualityImprovements": 2637,
-    "developmentCommits": 2886
+    "mergedPullRequests": 2121,
+    "productImprovements": 252,
+    "productionReleases": 166,
+    "qualityImprovements": 2658,
+    "developmentCommits": 2910
   },
   "currentMonth": {
     "key": "2026-12",
     "label": "Dec 2026",
-    "mergedPullRequests": 265,
-    "productImprovements": 43,
-    "productionReleases": 35,
-    "qualityImprovements": 866,
-    "developmentCommits": 909,
-    "otherPullRequests": 230,
+    "mergedPullRequests": 285,
+    "productImprovements": 46,
+    "productionReleases": 39,
+    "qualityImprovements": 923,
+    "developmentCommits": 969,
+    "otherPullRequests": 246,
     "releaseNotes": [
       {
-        "number": 3749,
-        "title": "Release 2026.12.9",
-        "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3749"
+        "number": 3783,
+        "title": "Release 2026.12.12",
+        "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3783"
       },
       {
-        "number": 637,
-        "title": "docs: point agents at the shared UX proposal skills",
-        "url": "https://github.com/kaushikkuberanathan/Locado/pull/637"
+        "number": 642,
+        "title": "Release v0.1.14: promote develop to main (Locado Simplification, switched off)",
+        "url": "https://github.com/kaushikkuberanathan/Locado/pull/642"
       },
       {
-        "number": 95,
-        "title": "Point agents at the private product-ops UX skills",
-        "url": "https://github.com/kaushikkuberanathan/kaushikkuberanathan.github.io/pull/95"
+        "number": 3771,
+        "title": "Release 2026.12.11",
+        "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3771"
       }
     ],
     "highlights": [
       {
-        "number": 3749,
-        "title": "Release 2026.12.9",
-        "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3749"
+        "number": 3783,
+        "title": "Release 2026.12.12",
+        "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3783"
       },
       {
-        "number": 637,
-        "title": "docs: point agents at the shared UX proposal skills",
-        "url": "https://github.com/kaushikkuberanathan/Locado/pull/637"
+        "number": 642,
+        "title": "Release v0.1.14: promote develop to main (Locado Simplification, switched off)",
+        "url": "https://github.com/kaushikkuberanathan/Locado/pull/642"
       },
       {
-        "number": 95,
-        "title": "Point agents at the private product-ops UX skills",
-        "url": "https://github.com/kaushikkuberanathan/kaushikkuberanathan.github.io/pull/95"
+        "number": 3771,
+        "title": "Release 2026.12.11",
+        "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3771"
       }
     ]
   },
   "latestReleaseNotes": [
     {
-      "number": 3749,
-      "title": "Release 2026.12.9",
-      "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3749"
+      "number": 3783,
+      "title": "Release 2026.12.12",
+      "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3783"
     },
     {
-      "number": 637,
-      "title": "docs: point agents at the shared UX proposal skills",
-      "url": "https://github.com/kaushikkuberanathan/Locado/pull/637"
+      "number": 642,
+      "title": "Release v0.1.14: promote develop to main (Locado Simplification, switched off)",
+      "url": "https://github.com/kaushikkuberanathan/Locado/pull/642"
     },
     {
-      "number": 95,
-      "title": "Point agents at the private product-ops UX skills",
-      "url": "https://github.com/kaushikkuberanathan/kaushikkuberanathan.github.io/pull/95"
+      "number": 3771,
+      "title": "Release 2026.12.11",
+      "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3771"
     }
   ]
 }
