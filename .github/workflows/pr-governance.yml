@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Check CI event and policy contracts (including drafts)
-        run: python3 -m unittest discover -s scripts -p 'test_ci_cost_controls.py'
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
 
       - name: Check PR body required sections
         uses: actions/github-script@v7

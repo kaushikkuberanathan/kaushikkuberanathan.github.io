@@ -19,6 +19,8 @@ assets/product-activity.css             # unused while Building in Public is rem
 assets/fonts/                           # self-hosted Inter (latin, OFL)
 scripts/live-smoke.py                   # desktop/mobile browser validation
 scripts/a11y-check.mjs                  # axe-core check for every tab, the skip link, and the mobile tab row
+scripts/test_analytics.py               # static guard that GoatCounter and named click events stay in index.html
+docs/ANALYTICS.md                       # GoatCounter setup, event names, and metrics we watch
 .github/workflows/live-smoke.yml        # local PR smoke + deployed main smoke
 .github/workflows/a11y.yml              # PR axe-core gate (fail on serious/critical)
 kaushik-headshot.jpg                    # hero headshot
@@ -113,3 +115,7 @@ The gate's first green baseline needed three contrast tweaks in `index.html`: fo
 ## Notes
 
 This portfolio is a public-facing homepage. See Confidential metrics above for how sensitive figures are handled.
+
+## Analytics
+
+Visitor counts and click events are documented in [docs/ANALYTICS.md](docs/ANALYTICS.md). Those numbers stay off the public site.
