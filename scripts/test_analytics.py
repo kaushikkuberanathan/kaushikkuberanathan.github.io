@@ -14,11 +14,22 @@ REQUIRED_CLICKS = (
     "out-dugout",
     "out-locado",
     "out-linkedin",
+    "out-email",
+    "out-github",
+    "out-github-career-strategy",
     "tab-overview",
     "tab-enterprise",
     "tab-experience",
     "tab-builder",
     "tab-contact",
+    "expand-role-current",
+    "expand-role-cox-digital",
+    "expand-role-cox-auto",
+    "expand-role-equifax",
+    "expand-role-cox-auto-2018",
+    "expand-role-manheim-qa",
+    "expand-role-cox-enterprises-early",
+    "ui-theme-toggle",
 )
 
 

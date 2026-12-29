@@ -20,7 +20,7 @@ assets/fonts/                           # self-hosted Inter (latin, OFL)
 scripts/live-smoke.py                   # desktop/mobile browser validation
 scripts/a11y-check.mjs                  # axe-core check for every tab, the skip link, and the mobile tab row
 scripts/test_analytics.py               # static guard that GoatCounter and named click events stay in index.html
-docs/ANALYTICS.md                       # GoatCounter setup, event names, and metrics we watch
+docs/ANALYTICS.md                       # visitor engagement framework, event names, and review cadence
 .github/workflows/live-smoke.yml        # local PR smoke + deployed main smoke
 .github/workflows/a11y.yml              # PR axe-core gate (fail on serious/critical)
 kaushik-headshot.jpg                    # hero headshot
@@ -118,4 +118,4 @@ This portfolio is a public-facing homepage. See Confidential metrics above for h
 
 ## Analytics
 
-Visitor counts and click events are documented in [docs/ANALYTICS.md](docs/ANALYTICS.md). Those numbers stay off the public site.
+Visitor engagement, the event registry, and the review cadence are documented in [docs/ANALYTICS.md](docs/ANALYTICS.md). Those numbers stay off the public site.
