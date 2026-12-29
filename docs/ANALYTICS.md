@@ -105,7 +105,7 @@ Ready-to-paste URLs use the live site as the base: `https://kaushikkuberanathan.
 | `https://kaushikkuberanathan.github.io/?ref=dugout` | Dugout Lineup |
 | `https://kaushikkuberanathan.github.io/?ref=locado` | Locado |
 
-Outbound: `?ref=portfolio` on Dugout and Locado links is **planned**, pending confirmation that those apps' analytics capture it.
+Outbound: links from the portfolio to Dugout and Locado will use `?utm_source=portfolio`. Those apps' analytics are UTM-based, and GoatCounter reads both `?ref=` and `?utm_source=`. This is **planned and on hold** until (1) Dugout's analytics allowlist accepts `utm_source=portfolio` (today it allows only `shared_lineup` and `dugoutlineup`) and (2) Locado has landing-page analytics (not installed yet).
 
 ## Event registry
 
