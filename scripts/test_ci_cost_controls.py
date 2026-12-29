@@ -123,7 +123,7 @@ class CiCostControls(unittest.TestCase):
                 self.assertIn(f"      - '{path}'", text)
         governance = workflow("pr-governance.yml")
         self.assertIn("uses: actions/github-script@v7", governance)
-        self.assertIn("python3 -m unittest discover -s scripts -p 'test_ci_cost_controls.py'", governance)
+        self.assertIn("python3 -m unittest discover -s scripts -p 'test_*.py'", governance)
         self.assertNotIn("draft", job(governance, "pr-body").split("    steps:", 1)[0])
         for filename in ["pr-governance.yml", "post-merge-closeout.yml"]:
             self.assertNotRegex(workflow(filename), r"uses: kaushikkuberanathan/product-ops/")

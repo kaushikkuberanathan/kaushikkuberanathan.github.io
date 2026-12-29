@@ -49,7 +49,7 @@ under superseded-test cancellation.
 For CI or guidance edits:
 
 ```sh
-python3 -m unittest discover -s scripts -p 'test_ci_cost_controls.py'
+python3 -m unittest discover -s scripts -p 'test_*.py'
 python3 -m py_compile scripts/live-smoke.py
 node --check scripts/a11y-check.mjs
 git diff --check
