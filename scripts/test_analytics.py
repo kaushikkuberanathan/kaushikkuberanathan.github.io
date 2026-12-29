@@ -13,6 +13,7 @@ GOATCOUNTER_SRC = "gc.zgo.at/count.js"
 REQUIRED_CLICKS = (
     "out-dugout",
     "out-locado",
+    "out-substack",
     "out-linkedin",
     "out-email",
     "out-github",
@@ -61,6 +62,31 @@ class AnalyticsMarkup(unittest.TestCase):
                     names.count(name),
                     1,
                     f"missing data-goatcounter-click={name!r} in index.html",
+                )
+
+    def test_out_locado_links_include_utm_source_portfolio(self):
+        locado_hrefs = []
+        for match in re.finditer(r"<a\b([^>]*)>", self.html, flags=re.I):
+            attrs = match.group(1)
+            if 'data-goatcounter-click="out-locado"' not in attrs:
+                continue
+            href_match = re.search(r'href="([^"]+)"', attrs)
+            self.assertIsNotNone(
+                href_match,
+                "out-locado link is missing an href",
+            )
+            locado_hrefs.append(href_match.group(1))
+        self.assertGreaterEqual(
+            len(locado_hrefs),
+            1,
+            "index.html must include at least one out-locado link",
+        )
+        for href in locado_hrefs:
+            with self.subTest(href=href):
+                self.assertIn(
+                    "utm_source=portfolio",
+                    href,
+                    f"out-locado href must include utm_source=portfolio: {href}",
                 )
 
 
