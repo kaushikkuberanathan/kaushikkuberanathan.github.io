@@ -41,6 +41,7 @@ Whether people left the site to talk or to try a product.
 
 - `out-dugout` — live Dugout Lineup app
 - `out-locado` — Locado
+- `out-substack` — Substack essays and the Substack homepage
 - `out-linkedin` — LinkedIn
 - `out-email` — mailto / Get in touch
 
@@ -83,6 +84,10 @@ The site uses [GoatCounter](https://www.goatcounter.com/). It is cookie-free, do
 
 Page views are counted automatically. Tab switches, expands, and outbound clicks are counted as named events, because GoatCounter does not treat hash changes as new pages. There is no scroll or time-on-page tracking.
 
+## Link tagging rule
+
+Every new link into or out of K's apps and platforms gets tagged. Links into the portfolio use `?ref=<source>`. Links into Dugout or Locado use `?utm_source=portfolio`. Links from the apps back to the portfolio use `?ref=dugout` or `?ref=locado`. The table below is the registry, so update it whenever a tagged link is added.
+
 ## Tagged links (source attribution)
 
 GoatCounter reads `?ref=` (and `?utm_source=`) on landing URLs as the visit's source, so tag every link we share. Untagged PDFs, email apps, and LinkedIn DMs otherwise show up as direct.
@@ -104,8 +109,11 @@ Ready-to-paste URLs use the live site as the base: `https://kaushikkuberanathan.
 | `https://kaushikkuberanathan.github.io/?ref=github` | GitHub profile README |
 | `https://kaushikkuberanathan.github.io/?ref=dugout` | Dugout Lineup |
 | `https://kaushikkuberanathan.github.io/?ref=locado` | Locado |
+| `https://locado.app?utm_source=portfolio` | Portfolio outbound Locado links (**live**) |
 
-Outbound: links from the portfolio to Dugout and Locado will use `?utm_source=portfolio`. Those apps' analytics are UTM-based, and GoatCounter reads both `?ref=` and `?utm_source=`. This is **planned and on hold** until (1) Dugout's analytics allowlist accepts `utm_source=portfolio` (today it allows only `shared_lineup` and `dugoutlineup`) and (2) Locado has landing-page analytics (not installed yet).
+`?ref=blog-<slug>` gets registered when K publishes a new post.
+
+Outbound Locado links use `?utm_source=portfolio` and are **live**. Locado's current analytics show the portfolio as a referrer, not as a UTM source, so the tag is ready for later. Outbound Dugout links stay untagged: `?utm_source=portfolio` is **on hold** until the release that accepts it reaches production. Those apps' analytics are UTM-based, and GoatCounter reads both `?ref=` and `?utm_source=`.
 
 ## Event registry
 
@@ -115,6 +123,7 @@ Counts below are how many elements in `index.html` currently carry each name.
 | --- | --- | ---: |
 | `out-dugout` | Outbound click to the live Dugout Lineup app (`https://dugoutlineup.com`) | 3 |
 | `out-locado` | Outbound click to Locado (`https://locado.app`) | 2 |
+| `out-substack` | Outbound click to Substack (`*.substack.com` or `substack.com`) | 4 |
 | `out-linkedin` | Outbound click to LinkedIn (profile, recommendations, or experience) | 15 |
 | `out-email` | Click on a mailto / Get in touch or Email link | 2 |
 | `out-github` | Outbound click to the GitHub profile | 1 |
@@ -137,7 +146,7 @@ Counts below are how many elements in `index.html` currently carry each name.
 
 ## Naming rules
 
-- Outbound links use `out-<destination>` (`out-dugout`, `out-locado`, `out-linkedin`, `out-email`, `out-github`). A distinct GitHub repo may use `out-github-<repo>`.
+- Outbound links use `out-<destination>` (`out-dugout`, `out-locado`, `out-substack`, `out-linkedin`, `out-email`, `out-github`). A distinct GitHub repo may use `out-github-<repo>`.
 - Tabs use `tab-<name>`, matching the tab button id (`tab-overview`, `tab-enterprise`, `tab-experience`, `tab-builder`, `tab-contact`).
 - Expandable detail controls use `expand-<slug>`, with a stable slug from the card id (`expand-role-cox-digital`).
 - UI chrome uses `ui-<control>` (`ui-theme-toggle`).
