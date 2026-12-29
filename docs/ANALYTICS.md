@@ -22,6 +22,7 @@ Who showed up, and on what.
 
 - Unique visitors
 - Referrer mix (LinkedIn, GitHub profile, search, direct)
+- Referrer mix by ref value (`?ref=` / `?utm_source=` on tagged landing URLs)
 - Device mix (mobile vs desktop)
 
 ### Explore
@@ -54,7 +55,7 @@ There are no targets yet. The first 30 days from December 28, 2026 set the basel
 | Metric | Definition | Source event(s) | Question it answers | Decision it informs |
 | --- | --- | --- | --- | --- |
 | Reach | Weekly unique visitors | GoatCounter visitor total | Is the site being seen? | Whether a share, a quiet week, or a profile change actually moved traffic |
-| Referrer mix | Share of visits by LinkedIn, GitHub profile, search, and direct | GoatCounter referrers | Where do visitors come from? | Where to keep showing up |
+| Referrer mix | Share of visits by LinkedIn, GitHub profile, search, and direct. Also read referrer mix by ref value for tagged inbound links. | GoatCounter referrers, plus `?ref=` and `?utm_source=` on landing URLs | Where do visitors come from? | Where to keep showing up, and which tagged channels actually send visits |
 | Device mix | Mobile vs desktop share | GoatCounter screen sizes | Are most visits phones or desktops? | Keep mobile layout as a first-class priority when phones dominate |
 | Story interest | Share of tab clicks by tab | `tab-enterprise`, `tab-experience`, `tab-builder` (and the other tabs) | Which part of the story do people explore? | Whether Impact, Experience, or Lab needs a clearer invitation from Overview |
 | Detail depth | Role-detail expands per 100 visitors | `expand-role-*` | Do people open the Experience detail, or stop at the card? | Whether the role cards need a stronger invitation to expand |
@@ -81,6 +82,30 @@ The site uses [GoatCounter](https://www.goatcounter.com/). It is cookie-free, do
 ```
 
 Page views are counted automatically. Tab switches, expands, and outbound clicks are counted as named events, because GoatCounter does not treat hash changes as new pages. There is no scroll or time-on-page tracking.
+
+## Tagged links (source attribution)
+
+GoatCounter reads `?ref=` (and `?utm_source=`) on landing URLs as the visit's source, so tag every link we share. Untagged PDFs, email apps, and LinkedIn DMs otherwise show up as direct.
+
+Convention: `?ref=<source>`, lowercase kebab-case, channel only. Never put names, companies, job IDs, or anything identifying in ref values.
+
+Ready-to-paste URLs use the live site as the base: `https://kaushikkuberanathan.github.io/`
+
+| URL | Where it's used |
+| --- | --- |
+| `https://kaushikkuberanathan.github.io/?ref=linkedin` | LinkedIn profile / Featured |
+| `https://kaushikkuberanathan.github.io/?ref=linkedin-post` | LinkedIn posts |
+| `https://kaushikkuberanathan.github.io/?ref=linkedin-msg` | LinkedIn DMs and messages |
+| `https://kaushikkuberanathan.github.io/?ref=resume` | Résumé |
+| `https://kaushikkuberanathan.github.io/?ref=cover-letter` | Cover letter |
+| `https://kaushikkuberanathan.github.io/?ref=apply` | Job applications |
+| `https://kaushikkuberanathan.github.io/?ref=email` | Email |
+| `https://kaushikkuberanathan.github.io/?ref=blog` | Blog posts; a specific post may use `blog-<slug>` |
+| `https://kaushikkuberanathan.github.io/?ref=github` | GitHub profile README |
+| `https://kaushikkuberanathan.github.io/?ref=dugout` | Dugout Lineup |
+| `https://kaushikkuberanathan.github.io/?ref=locado` | Locado |
+
+Outbound: `?ref=portfolio` on Dugout and Locado links is **planned**, pending confirmation that those apps' analytics capture it.
 
 ## Event registry
 
@@ -141,4 +166,4 @@ When removing an event, reverse those steps.
 
 ## Privacy
 
-GoatCounter sets no cookies. We do not store IP addresses or user identifiers. No consent banner is needed. Do not add identifying query params or personal data to event names or paths.
+GoatCounter sets no cookies. We do not store IP addresses or user identifiers. No consent banner is needed. Do not add identifying query params or personal data to event names or paths. Ref values stay channel-only, as in Tagged links above.
