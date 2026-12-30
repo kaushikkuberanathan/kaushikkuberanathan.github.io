@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T11:21:51.673Z",
+  "generatedAt": "2026-12-30T18:15:03.176Z",
   "repository": "kaushikkuberanathan/lineup_generator + kaushikkuberanathan/kaushikkuberanathan.github.io + kaushikkuberanathan/HomeAtlas",
   "repositories": [
     "kaushikkuberanathan/lineup_generator",
@@ -167,10 +167,10 @@
       "key": "2026-10",
       "label": "Oct 2026",
       "mergedPullRequests": 517,
-      "productImprovements": 27,
+      "productImprovements": 26,
       "productionReleases": 26,
-      "qualityImprovements": 516,
-      "developmentCommits": 543,
+      "qualityImprovements": 458,
+      "developmentCommits": 484,
       "otherPullRequests": 491,
       "releaseNotes": [
         {
@@ -254,114 +254,114 @@
     {
       "key": "2026-12",
       "label": "Dec 2026",
-      "mergedPullRequests": 285,
-      "productImprovements": 46,
-      "productionReleases": 39,
-      "qualityImprovements": 923,
-      "developmentCommits": 969,
-      "otherPullRequests": 246,
+      "mergedPullRequests": 357,
+      "productImprovements": 63,
+      "productionReleases": 44,
+      "qualityImprovements": 1065,
+      "developmentCommits": 1128,
+      "otherPullRequests": 313,
       "releaseNotes": [
         {
-          "number": 3783,
-          "title": "Release 2026.12.12",
-          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3783"
+          "number": 681,
+          "title": "Release v0.1.18: place stays in view, photo now name later, offline keeps typing",
+          "url": "https://github.com/kaushikkuberanathan/Locado/pull/681"
         },
         {
-          "number": 642,
-          "title": "Release v0.1.14: promote develop to main (Locado Simplification, switched off)",
-          "url": "https://github.com/kaushikkuberanathan/Locado/pull/642"
+          "number": 667,
+          "title": "Release v0.1.17: Save & add next, Retry, clearer pictures, Privacy 1.1",
+          "url": "https://github.com/kaushikkuberanathan/Locado/pull/667"
         },
         {
-          "number": 3771,
-          "title": "Release 2026.12.11",
-          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3771"
+          "number": 3815,
+          "title": "Release 2026.12.13",
+          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3815"
         }
       ],
       "highlights": [
         {
-          "number": 3783,
-          "title": "Release 2026.12.12",
-          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3783"
+          "number": 681,
+          "title": "Release v0.1.18: place stays in view, photo now name later, offline keeps typing",
+          "url": "https://github.com/kaushikkuberanathan/Locado/pull/681"
         },
         {
-          "number": 642,
-          "title": "Release v0.1.14: promote develop to main (Locado Simplification, switched off)",
-          "url": "https://github.com/kaushikkuberanathan/Locado/pull/642"
+          "number": 667,
+          "title": "Release v0.1.17: Save & add next, Retry, clearer pictures, Privacy 1.1",
+          "url": "https://github.com/kaushikkuberanathan/Locado/pull/667"
         },
         {
-          "number": 3771,
-          "title": "Release 2026.12.11",
-          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3771"
+          "number": 3815,
+          "title": "Release 2026.12.13",
+          "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3815"
         }
       ]
     }
   ],
   "totals": {
-    "mergedPullRequests": 2121,
-    "productImprovements": 252,
-    "productionReleases": 166,
-    "qualityImprovements": 2658,
-    "developmentCommits": 2910
+    "mergedPullRequests": 2193,
+    "productImprovements": 268,
+    "productionReleases": 171,
+    "qualityImprovements": 2742,
+    "developmentCommits": 3010
   },
   "currentMonth": {
     "key": "2026-12",
     "label": "Dec 2026",
-    "mergedPullRequests": 285,
-    "productImprovements": 46,
-    "productionReleases": 39,
-    "qualityImprovements": 923,
-    "developmentCommits": 969,
-    "otherPullRequests": 246,
+    "mergedPullRequests": 357,
+    "productImprovements": 63,
+    "productionReleases": 44,
+    "qualityImprovements": 1065,
+    "developmentCommits": 1128,
+    "otherPullRequests": 313,
     "releaseNotes": [
       {
-        "number": 3783,
-        "title": "Release 2026.12.12",
-        "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3783"
+        "number": 681,
+        "title": "Release v0.1.18: place stays in view, photo now name later, offline keeps typing",
+        "url": "https://github.com/kaushikkuberanathan/Locado/pull/681"
       },
       {
-        "number": 642,
-        "title": "Release v0.1.14: promote develop to main (Locado Simplification, switched off)",
-        "url": "https://github.com/kaushikkuberanathan/Locado/pull/642"
+        "number": 667,
+        "title": "Release v0.1.17: Save & add next, Retry, clearer pictures, Privacy 1.1",
+        "url": "https://github.com/kaushikkuberanathan/Locado/pull/667"
       },
       {
-        "number": 3771,
-        "title": "Release 2026.12.11",
-        "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3771"
+        "number": 3815,
+        "title": "Release 2026.12.13",
+        "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3815"
       }
     ],
     "highlights": [
       {
-        "number": 3783,
-        "title": "Release 2026.12.12",
-        "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3783"
+        "number": 681,
+        "title": "Release v0.1.18: place stays in view, photo now name later, offline keeps typing",
+        "url": "https://github.com/kaushikkuberanathan/Locado/pull/681"
       },
       {
-        "number": 642,
-        "title": "Release v0.1.14: promote develop to main (Locado Simplification, switched off)",
-        "url": "https://github.com/kaushikkuberanathan/Locado/pull/642"
+        "number": 667,
+        "title": "Release v0.1.17: Save & add next, Retry, clearer pictures, Privacy 1.1",
+        "url": "https://github.com/kaushikkuberanathan/Locado/pull/667"
       },
       {
-        "number": 3771,
-        "title": "Release 2026.12.11",
-        "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3771"
+        "number": 3815,
+        "title": "Release 2026.12.13",
+        "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3815"
       }
     ]
   },
   "latestReleaseNotes": [
     {
-      "number": 3783,
-      "title": "Release 2026.12.12",
-      "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3783"
+      "number": 681,
+      "title": "Release v0.1.18: place stays in view, photo now name later, offline keeps typing",
+      "url": "https://github.com/kaushikkuberanathan/Locado/pull/681"
     },
     {
-      "number": 642,
-      "title": "Release v0.1.14: promote develop to main (Locado Simplification, switched off)",
-      "url": "https://github.com/kaushikkuberanathan/Locado/pull/642"
+      "number": 667,
+      "title": "Release v0.1.17: Save & add next, Retry, clearer pictures, Privacy 1.1",
+      "url": "https://github.com/kaushikkuberanathan/Locado/pull/667"
     },
     {
-      "number": 3771,
-      "title": "Release 2026.12.11",
-      "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3771"
+      "number": 3815,
+      "title": "Release 2026.12.13",
+      "url": "https://github.com/kaushikkuberanathan/lineup_generator/pull/3815"
     }
   ]
 }
